@@ -1094,6 +1094,7 @@
     function updateNavbar() {
       const s = window.scrollY > 40;
       navbar.classList.toggle("bg-navy-deep/95", s);
+      navbar.classList.toggle("bg-transparent", !s);
       navbar.classList.toggle("backdrop-blur-xl", s);
       navbar.classList.toggle("border-gold-metal/20", s);
       navbar.classList.toggle("border-transparent", !s);
@@ -1109,7 +1110,7 @@
     const mm = document.getElementById("mobile-menu");
     mmBtn.addEventListener("click", () => {
       const open = mm.classList.toggle("hidden") === false;
-      if (open) navbar.classList.add("bg-navy-deep/95");
+      if (open) { navbar.classList.add("bg-navy-deep/95"); navbar.classList.remove("bg-transparent"); }
       else updateNavbar();
       document.getElementById("ic-open").classList.toggle("hidden", open);
       document.getElementById("ic-close").classList.toggle("hidden", !open);
