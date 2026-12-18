@@ -72,6 +72,7 @@
     @media (max-width: 639px) {
       .whatsapp-hidden-on-content { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
     }
+    .whatsapp-hidden-near-form { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(8px); }
 
     @media print { .no-print { display: none !important; } body { background: #fff !important; color: #000 !important; } }
   </style>
@@ -401,38 +402,47 @@
             <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Rekening Resmi Penyaluran</p>
             <h3 class="font-serifdisplay text-2xl font-bold mt-2">Infaq & Wakaf Umat</h3>
             <div class="mt-6 space-y-4" id="banks"></div>
-            <p class="mt-5 text-xs leading-relaxed text-slate-500">Konfirmasi setiap transfer ke pengurus melalui WhatsApp agar donasi tercatat dan dapat dilaporkan.</p>
+            <div class="mt-6 rounded-2xl border border-gold-metal/25 bg-gold-metal/[0.07] p-5">
+              <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Cara Menyalurkan</p>
+              <ol class="mt-3 space-y-2 text-sm leading-relaxed text-slate-200 list-decimal pl-5">
+                <li>Transfer ke salah satu rekening di atas.</li>
+                <li>Isi formulir di samping: jenis dana, program, nominal, dan rekening tujuan.</li>
+                <li>Tekan <strong class="text-gold-bright">Konfirmasi via WhatsApp</strong> agar donasi tercatat dan dapat dilaporkan.</li>
+              </ol>
+            </div>
           </div>
         </div>
         <div class="reveal lg:col-span-7">
-          <div class="h-full rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+          <div id="donation-form" class="h-full rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
             <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Simulasi & Konfirmasi Infaq / Wakaf</p>
             <h3 class="font-serifdisplay text-2xl font-bold mt-2">Hitung Dampak Kontribusi Anda</h3>
-            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-400">1 • Pilih Jenis Dana</p>
+            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-300">1 • Pilih Jenis Dana</p>
             <div class="mt-3 grid sm:grid-cols-2 gap-2.5" id="instruments" role="group" aria-label="Pilih jenis dana"></div>
-            <p id="instrument-note" class="mt-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs leading-relaxed text-slate-400"></p>
-            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-400">2 • Pilih Program Penyaluran</p>
+            <p id="instrument-note" class="mt-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm leading-relaxed text-slate-300"></p>
+            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-300">2 • Pilih Program Penyaluran</p>
             <div class="mt-3 grid sm:grid-cols-2 gap-2.5" id="programs"></div>
-            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-400">3 • Pilih Nominal Kontribusi</p>
+            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-300">3 • Pilih Nominal Kontribusi</p>
             <div class="mt-3 grid grid-cols-3 sm:grid-cols-6 gap-2" id="nominals"></div>
             <div class="mt-3 flex items-center gap-2">
-              <span class="text-slate-400 font-monoaccent text-sm">Rp</span>
-              <input data-testid="calculator-custom-input" id="input-nominal" type="text" inputmode="numeric" placeholder="Nominal lainnya" class="flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 font-monoaccent text-sm text-warm-white placeholder:text-slate-500 focus:outline-none focus:border-gold-metal/60" />
+              <span class="text-slate-300 font-monoaccent text-sm">Rp</span>
+              <input data-testid="calculator-custom-input" id="input-nominal" type="text" inputmode="numeric" placeholder="Nominal lainnya" aria-label="Nominal lainnya" class="flex-1 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 font-monoaccent text-sm text-warm-white placeholder:text-slate-400 focus:outline-none focus:border-gold-metal/60" />
             </div>
             <div class="mt-5 rounded-2xl border border-gold-metal/25 bg-gold-metal/[0.07] p-5">
-              <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Estimasi Dampak Nyata</p>
+              <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Ke Mana Dana Anda</p>
               <p id="impact-text" class="mt-2 text-sm sm:text-[15px] text-slate-200 leading-relaxed"></p>
             </div>
-            <div class="mt-5 grid sm:grid-cols-2 gap-3">
-              <input data-testid="calculator-nama-input" id="input-nama" type="text" maxlength="100" autocomplete="name" aria-label="Nama donatur" placeholder="Nama donatur / Hamba Allah" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-warm-white placeholder:text-slate-500 focus:outline-none focus:border-gold-metal/60" />
+            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-300">4 • Rekening Tujuan Transfer Anda</p>
+            <div class="mt-3 grid sm:grid-cols-2 gap-2.5" id="bank-target" role="group" aria-label="Pilih rekening tujuan transfer"></div>
+            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-300">5 • Sudah Transfer? Konfirmasi</p>
+            <div class="mt-3">
+              <input data-testid="calculator-nama-input" id="input-nama" type="text" maxlength="100" autocomplete="name" aria-label="Nama donatur" placeholder="Nama donatur (boleh dikosongkan: Hamba Allah)" class="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-warm-white placeholder:text-slate-400 focus:outline-none focus:border-gold-metal/60" />
               <input id="input-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
-              <div class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-300 flex items-center gap-2" id="bank-target"></div>
             </div>
             <a data-testid="whatsapp-confirm-wakaf-button" id="wa-confirm" href="#" target="_blank" rel="noopener" class="mt-5 flex items-center justify-center gap-2.5 w-full rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-6 py-4 font-bold text-sm sm:text-base shadow-lift transition-all hover:scale-[1.01] active:scale-[0.99]">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
               Konfirmasi via WhatsApp Pengurus
             </a>
-            <p class="mt-3 text-center text-[11px] text-slate-500">Pesan WhatsApp akan terisi otomatis dengan program, nominal, dan rekening tujuan Anda.</p>
+            <p class="mt-3 text-center text-xs leading-relaxed text-slate-300">Pesan WhatsApp akan terisi otomatis dengan program, nominal, dan rekening tujuan Anda.</p>
           </div>
         </div>
       </div>
@@ -827,14 +837,30 @@
     let calcProgram = programsByInstrument[calcInstrument][0];
     let calcNominal = 250000;
     let calcBank = banks[0];
+    // Hanya memakai angka dari RAB di halaman ini; tidak ada perkiraan porsi atau biaya per santri.
+    function shareOf(val, total) {
+      if (!val) return "";
+      const pct = (val / total) * 100;
+      if (pct >= 100) return "menutup seluruh kebutuhan satu bulan";
+      if (pct < 0.01) return "kurang dari 0,01% kebutuhan satu bulan";
+      return `±${pct.toLocaleString("id-ID", { maximumFractionDigits: 2 })}% kebutuhan satu bulan`;
+    }
     function impactText(val) {
-      if (calcInstrument === "wakaf") {
-        return "Pokok wakaf dikelola untuk manfaat jangka panjang sesuai program dan ikrar wakaf yang dipilih.";
+      const nominal = val ? `${fmtRp(val)} ` : "";
+      switch (calcProgram) {
+        case "Infaq Operasional Pendidikan & Kafalah Guru":
+          return `Infaq ${nominal}membantu operasional rutin Rp 100 juta per bulan: belanja pegawai 16 guru & 7 staf, kegiatan KBM sekolah & diniyah, listrik, WiFi, dan administrasi.${val ? ` Nominal ini setara ${shareOf(val, 100000000)}.` : ""}`;
+        case "Orang Tua Asuh / Konsumsi 110 Santri":
+          return `Infaq ${nominal}membantu konsumsi harian 110 santri dan SDM, yang kebutuhannya Rp 30 juta per bulan.${val ? ` Nominal ini setara ${shareOf(val, 30000000)}.` : ""}`;
+        case "Infaq Terikat Pembangunan Masjid & Asrama Putra":
+          return `Infaq terikat ${nominal}hanya dipakai untuk pembangunan Masjid Utama (RAB Rp 1,5 M) serta Asrama dan Kelas Putra (RAB Rp 2 M).`;
+        case "Wakaf Pembangunan Masjid & Asrama Putra":
+          return `Wakaf ${nominal}menjadi bagian dari bangunan Masjid Utama (RAB Rp 1,5 M) serta Asrama dan Kelas Putra (RAB Rp 2 M), yang manfaatnya terus mengalir sesuai ikrar wakaf.`;
+        case "Wakaf Produktif Agrobisnis (Bioflok & Domba)":
+          return `Pokok wakaf ${nominal}dikelola untuk usaha kolam bioflok dan ternak domba. Pokoknya tetap terjaga, hasilnya untuk kebutuhan pesantren sesuai ikrar wakaf.`;
+        default:
+          return "Dana disalurkan sesuai program yang Anda pilih.";
       }
-      if (val < 50000) return "Infaq Anda membantu kebutuhan operasional pendidikan santri prasejahtera.";
-      if (val < 500000) { const p = Math.max(1, Math.floor(val / 9000)); return `Setara dengan ±${p} porsi makanan bergizi santri atau penyediaan alat tulis & literasi belajar di kelas.`; }
-      if (val < 2500000) { const p = Math.max(1, Math.round(val / 275000)); return `Setara dengan subsidi konsumsi penuh ±${p} santri selama 1 bulan sekaligus dukungan kafalah asatidz.`; }
-      return "Infaq Anda mendukung operasional pendidikan atau pembangunan sesuai program yang dipilih.";
     }
     function updateWhatsAppLink() {
       const nama = document.getElementById("input-nama").value || "Hamba Allah";
@@ -858,7 +884,8 @@
         `<button data-nom="${n}" data-testid="calculator-preset-${n}" class="nom-btn rounded-xl border px-2 py-2.5 text-xs font-bold transition-all ${n === calcNominal ? "border-gold-bright bg-gradient-to-r from-gold-metal to-gold-bright text-navy-deep" : "border-white/10 bg-white/5 text-slate-300 hover:border-gold-metal/40"}">${n === 1000000 ? "1 Jt" : n === 5000000 ? "5 Jt" : `${n / 1000} rb`}</button>`).join("");
       document.getElementById("input-nominal").value = calcNominal ? calcNominal.toLocaleString("id-ID") : "";
       document.getElementById("impact-text").textContent = impactText(calcNominal || 0);
-      document.getElementById("bank-target").innerHTML = `<span>${calcBank.bank} — ${calcBank.no}</span>`;
+      document.getElementById("bank-target").innerHTML = banks.map((b, i) =>
+        `<button type="button" data-bank-index="${i}" aria-pressed="${b === calcBank}" data-testid="calculator-bank-${i}" class="bank-btn rounded-2xl border px-4 py-3 text-left transition-all ${b === calcBank ? "border-gold-bright bg-gold-metal/15 text-gold-bright" : "border-white/10 bg-white/5 text-slate-300 hover:border-gold-metal/40"}"><span class="block text-[13px] font-semibold">${b.bank}</span><span class="mt-0.5 block font-monoaccent text-sm tabular-nums">${b.no}</span></button>`).join("");
       updateWhatsAppLink();
     }
     document.getElementById("instruments").addEventListener("click", (e) => {
@@ -880,6 +907,10 @@
       calcNominal = Number(e.target.value.replace(/\D/g, "")) || 0;
       document.getElementById("impact-text").textContent = impactText(calcNominal);
       updateWhatsAppLink();
+    });
+    document.getElementById("bank-target").addEventListener("click", (e) => {
+      const b = e.target.closest(".bank-btn");
+      if (b) { calcBank = banks[+b.dataset.bankIndex]; renderCalc(); }
     });
     document.getElementById("input-nama").addEventListener("input", updateWhatsAppLink);
 
@@ -1046,25 +1077,40 @@
       }, { threshold: 0.01 });
       whatsappAvoidSections.forEach((section) => whatsappAvoidObserver.observe(section));
     }
+    // Di layar lebar, sembunyikan tombol mengambang selama formulir donasi terlihat,
+    // agar tidak menutupi pilihan rekening dan tombol konfirmasi.
+    const donationForm = document.getElementById("donation-form");
+    if (floatingWhatsapp && donationForm) {
+      new IntersectionObserver((entries) => {
+        entries.forEach((entry) => floatingWhatsapp.classList.toggle("whatsapp-hidden-near-form", entry.isIntersecting));
+      }, { threshold: 0.01 }).observe(donationForm);
+    }
 
     // ---------- Navbar ----------
     const navbar = document.getElementById("navbar");
     const navInner = document.getElementById("navbar-inner");
-    window.addEventListener("scroll", () => {
+    // Header gelap setiap kali halaman tidak di paling atas, termasuk saat dibuka lewat tautan #bagian,
+    // diputar, atau kembali dari halaman lain. Teks header berwarna terang, jadi latarnya harus selalu gelap.
+    function updateNavbar() {
       const s = window.scrollY > 40;
-      navbar.classList.toggle("bg-navy-deep/90", s);
+      navbar.classList.toggle("bg-navy-deep/95", s);
       navbar.classList.toggle("backdrop-blur-xl", s);
       navbar.classList.toggle("border-gold-metal/20", s);
       navbar.classList.toggle("border-transparent", !s);
       navbar.classList.toggle("shadow-deep", s);
       navInner.classList.toggle("h-16", s);
       navInner.classList.toggle("h-20", !s);
-    }, { passive: true });
+    }
+    window.addEventListener("scroll", updateNavbar, { passive: true });
+    ["resize", "load", "pageshow", "hashchange"].forEach((ev) => window.addEventListener(ev, updateNavbar));
+    updateNavbar();
 
     const mmBtn = document.getElementById("mobile-menu-btn");
     const mm = document.getElementById("mobile-menu");
     mmBtn.addEventListener("click", () => {
       const open = mm.classList.toggle("hidden") === false;
+      if (open) navbar.classList.add("bg-navy-deep/95");
+      else updateNavbar();
       document.getElementById("ic-open").classList.toggle("hidden", open);
       document.getElementById("ic-close").classList.toggle("hidden", !open);
       mmBtn.setAttribute("aria-expanded", String(open));
