@@ -27,6 +27,21 @@ Situs menggunakan Supabase untuk menyimpan konfirmasi infaq/wakaf, login penguru
 6. Untuk menjalankan lokal, gunakan `npm install` lalu `npm run dev`, dan buka alamat yang ditampilkan Vite. Untuk menerbitkan, jalankan `npm run build`, lalu deploy isi folder `dist` ke layanan hosting statis. `index.html` adalah halaman utama dan panel pengurus tersedia di `/admin.html`. Hosting statis gratis dapat digunakan terpisah dari Supabase.
 7. Uji pengiriman konfirmasi, lalu masuk panel admin dan verifikasi bahwa data tampil. Tandai donasi terkonfirmasi hanya setelah memeriksa mutasi rekening.
 
+## Batas spam formulir konfirmasi (wajib dijalankan sekali)
+
+Proyek yang sudah berjalan perlu menjalankan `supabase/migrations/20261218200000_batas_spam_konfirmasi.sql`:
+
+1. Buka dashboard Supabase → **SQL Editor** → **New query**.
+2. Salin seluruh isi file tersebut, tempel, lalu klik **Run**. Aman dijalankan ulang.
+3. Hasilnya: maksimal 3 konfirmasi per perangkat per 10 menit dan 60 konfirmasi per jam untuk seluruh situs, nominal Rp1.000 s.d. Rp1.000.000.000, serta nama donatur tanpa tautan. Alamat IP hanya disimpan sebagai hash dan dihapus otomatis setelah 1 hari. Konfirmasi lama tidak diubah.
+
+Proyek baru cukup menjalankan `supabase/schema.sql`, yang sudah memuat aturan yang sama.
+
+## Tampilan dan pustaka
+
+- Tailwind CSS dibangun oleh Vite saat `npm run build` (konfigurasi di `tailwind.config.js`), bukan lagi dimuat dari CDN.
+- Pustaka Supabase disimpan di `public/vendor/supabase-js-2.120.1.js` (salinan resmi dari paket npm `@supabase/supabase-js` versi 2.120.1), sehingga versinya terkunci dan tidak bergantung pada CDN.
+
 ## Menerbitkan ke GitHub Pages
 
 Repository `ruslanudin/yayasanppa` sudah disiapkan untuk GitHub Pages sebagai project site:
