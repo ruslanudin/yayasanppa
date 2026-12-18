@@ -33,7 +33,7 @@ Proyek yang sudah berjalan perlu menjalankan `supabase/migrations/20261218200000
 
 1. Buka dashboard Supabase → **SQL Editor** → **New query**.
 2. Salin seluruh isi file tersebut, tempel, lalu klik **Run**. Aman dijalankan ulang.
-3. Hasilnya: maksimal 3 konfirmasi per perangkat per 10 menit dan 60 konfirmasi per jam untuk seluruh situs, nominal Rp1.000 s.d. Rp1.000.000.000, serta nama donatur tanpa tautan. Alamat IP hanya disimpan sebagai hash dan dihapus otomatis setelah 1 hari. Konfirmasi lama tidak diubah.
+3. Hasilnya: maksimal 10 konfirmasi per perangkat per 10 menit dan 120 konfirmasi per jam untuk seluruh situs, nominal Rp1.000 s.d. Rp1.000.000.000, serta nama donatur tanpa tautan. Alamat IP hanya disimpan sebagai hash dan dihapus otomatis setelah 1 hari. Konfirmasi lama tidak diubah.
 
 Proyek baru cukup menjalankan `supabase/schema.sql`, yang sudah memuat aturan yang sama.
 

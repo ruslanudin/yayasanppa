@@ -228,7 +228,7 @@ create index if not exists donation_rate_log_time_idx
 alter table public.donation_rate_log enable row level security;
 revoke all on public.donation_rate_log from anon, authenticated;
 
--- 2) Batas: maksimal 3 konfirmasi per perangkat per 10 menit, dan 60 konfirmasi per jam untuk seluruh situs.
+-- 2) Batas: maksimal 10 konfirmasi per perangkat per 10 menit, dan 120 konfirmasi per jam untuk seluruh situs.
 create or replace function public.limit_donation_confirmations()
 returns trigger
 language plpgsql
@@ -265,7 +265,7 @@ begin
   from public.donation_rate_log
   where donation_rate_log.client_key = v_client_key
     and created_at > now() - interval '10 minutes';
-  if v_recent_for_client >= 3 then
+  if v_recent_for_client >= 10 then
     raise exception 'Terlalu banyak konfirmasi dari perangkat ini. Silakan coba lagi 10 menit lagi atau hubungi pengurus via WhatsApp.'
       using errcode = 'P0001';
   end if;
@@ -273,7 +273,7 @@ begin
   select count(*) into v_recent_total
   from public.donation_rate_log
   where created_at > now() - interval '1 hour';
-  if v_recent_total >= 60 then
+  if v_recent_total >= 120 then
     raise exception 'Formulir konfirmasi sedang ramai. Silakan konfirmasi langsung via WhatsApp pengurus.'
       using errcode = 'P0001';
   end if;
