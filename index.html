@@ -22,35 +22,8 @@
   <link rel="icon" type="image/jpeg" href="%BASE_URL%logo-yayasan.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            abyss: '#040914',
-            navy: { deep: '#060D1E', royal: '#0A162D', surface: '#101F3D', line: '#1A2E56' },
-            gold: { metal: '#C5A059', bright: '#E2C275', antique: '#9A7A38' },
-            warm: { white: '#FAF8F5', parch: '#F3EFEA', stone: '#E8E2D8' },
-            agro: { deep: '#1E3F20', leaf: '#2D5A27' }
-          },
-          fontFamily: {
-            serifdisplay: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            arabic: ['"Amiri"', 'serif'],
-            monoaccent: ['"JetBrains Mono"', 'monospace'],
-            jakarta: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
-          },
-          boxShadow: {
-            soft: '0 4px 24px rgba(10,22,45,0.06)',
-            lift: '0 18px 48px -12px rgba(10,22,45,0.18)',
-            goldglow: '0 4px 28px rgba(197,160,89,0.30)',
-            deep: '0 8px 32px rgba(4,9,20,0.45)'
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/tailwind.css" />
   <style>
     html { scroll-padding-top: 84px; }
     body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.7; overflow-x: hidden; }
@@ -335,7 +308,7 @@
       <div class="reveal max-w-3xl">
         <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-bright">Ekosistem & Kurikulum</p>
         <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-warm-white">SMA Pesantren Peradaban Tasikmalaya</h2>
-        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">Sekolah berbasis asrama (boarding school) yang mengintegrasikan Kurikulum Kedikatan, Kepesantrenan (Diniyah), dan Kurikulum Khas Peradaban dalam satu proses pembentukan insan.</p>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">Sekolah berbasis asrama (boarding school) yang mengintegrasikan Kurikulum Nasional, Kepesantrenan (Diniyah), dan Kurikulum Khas Peradaban dalam satu proses pembentukan insan.</p>
         <p class="mt-3 font-serifdisplay italic text-gold-bright text-lg">Leadership & Entrepreneur School</p>
       </div>
       <div class="reveal mt-6 flex flex-wrap gap-2.5">
@@ -393,7 +366,7 @@
       <div class="reveal max-w-3xl">
         <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-bright">Transparansi Anggaran & Amal Jariyah</p>
         <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-warm-white">Pusat Wakaf, Infaq & RAB</h2>
-        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">Setiap rupiah dikelola amanah dan dilaporkan — peluang amal jariyah yang terus mengalir pahalanya.</p>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">Setiap rupiah dicatat dan dikelola dengan amanah — peluang amal jariyah yang terus mengalir pahalanya.</p>
       </div>
 
       <div class="reveal mt-9 rounded-3xl border border-gold-metal/25 bg-gold-metal/[0.06] p-6 sm:p-8">
@@ -451,7 +424,8 @@
               <p id="impact-text" class="mt-2 text-sm sm:text-[15px] text-slate-200 leading-relaxed"></p>
             </div>
             <div class="mt-5 grid sm:grid-cols-2 gap-3">
-              <input data-testid="calculator-nama-input" id="input-nama" type="text" placeholder="Nama donatur / Hamba Allah" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-warm-white placeholder:text-slate-500 focus:outline-none focus:border-gold-metal/60" />
+              <input data-testid="calculator-nama-input" id="input-nama" type="text" maxlength="100" autocomplete="name" aria-label="Nama donatur" placeholder="Nama donatur / Hamba Allah" class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-warm-white placeholder:text-slate-500 focus:outline-none focus:border-gold-metal/60" />
+              <input id="input-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
               <div class="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-slate-300 flex items-center gap-2" id="bank-target"></div>
             </div>
             <a data-testid="whatsapp-confirm-wakaf-button" id="wa-confirm" href="#" target="_blank" rel="noopener" class="mt-5 flex items-center justify-center gap-2.5 w-full rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-6 py-4 font-bold text-sm sm:text-base shadow-lift transition-all hover:scale-[1.01] active:scale-[0.99]">
@@ -532,7 +506,7 @@
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="reveal text-center max-w-3xl mx-auto">
         <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-antique">Pertanyaan yang Sering Diajukan</p>
-        <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-navy-deep">Ketahami Lebih Dekat Program Kami</h2>
+        <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-navy-deep">Kenali Lebih Dekat Program Kami</h2>
       </div>
       <div class="mt-10 space-y-3.5" id="faq-list"></div>
       <div class="reveal mt-10 rounded-3xl bg-navy-deep p-7 sm:p-9 text-center relative overflow-hidden">
@@ -607,7 +581,7 @@
   </a>
 
   <!-- ================= DATA & SCRIPT ================= -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="%BASE_URL%vendor/supabase-js-2.120.1.js"></script>
   <script src="%BASE_URL%supabase-config.js"></script>
   <script>
     let WA = "6285210738001";
@@ -726,7 +700,7 @@
       { src: "https://images.unsplash.com/photo-1649297711865-3d7c4de3610f?q=80&w=1200&auto=format&fit=crop", caption: "Ta'amul ma'al Qur'an" },
       { src: "https://images.pexels.com/photos/33451744/pexels-photo-33451744.jpeg?auto=compress&cs=tinysrgb&w=1200", caption: "Belajar bersama di lingkungan masjid" },
       { src: "https://images.pexels.com/photos/35861173/pexels-photo-35861173.jpeg?auto=compress&cs=tinysrgb&w=1200", caption: "Praktikum agrobisnis & ketahanan pangan", tall: true },
-      { src: "https://images.unsplash.com/photo-1521241191669-b9fba071b073?q=80&w=1200&auto=format&fit=crop", caption: "Ikhnas arsitektur kawasan peradaban" }];
+      { src: "https://images.unsplash.com/photo-1521241191669-b9fba071b073?q=80&w=1200&auto=format&fit=crop", caption: "Ikhtisar arsitektur kawasan peradaban" }];
 
     const faqList = [
       { q: "Apakah seluruh santri benar-benar bebas biaya pendidikan di Assalam?", a: "80% dari 110 santri berasal dari keluarga prasejahtera dan tidak dipungut biaya khusus. Pendidikan mereka ditopang penuh oleh gelombang infaq, sedekah operasional, dan wakaf produktif umat — inilah alasan pintu kolaborasi donasi dibuka seluas-luasnya." },
@@ -734,7 +708,7 @@
       { q: "Bagaimana cara menyalurkan wakaf dan mendapatkan laporan donasi?", a: "Infaq dan wakaf dapat disalurkan ke rekening resmi yayasan: BSI 7218572957 a.n. Pesantren Peradaban Assalam, atau Bank Muamalat 1510051671 a.n. Yayasan Pesantren Peradaban Assalam. Setelah transfer, konfirmasikan via WhatsApp pengurus agar donasi tercatat, terkelola amanah, dan dapat dilaporkan kembali kepada wakif." },
       { q: "Apakah Pesantren Peradaban Assalam memiliki izin operasional resmi dari Kemenag?", a: "Ya. Izin Operasional Pesantren resmi terbit dengan Nomor Statistik Pesantren (NSP): 510032061397 dari Kementerian Agama RI. Yayasan didirikan melalui Akta Notaris Nomor 03 tanggal 07 September 2023. Operasional SMA menginduk ke SMAN 1 Karangnunggal sembari menyelesaikan administrasi izin dinas mandiri." },
       { q: "Bisakah masyarakat umum bersilaturahmi langsung ke kawasan pesantren di Tasikmalaya?", a: "Sangat dipersilakan. Kawasan berada di Jl. Raya Cintabodas Kp. Mekarwangi RT 04 RW 02, Desa Cintabodas, Kec. Culamega, Kab. Tasikmalaya. Agar kunjungan dipandu dengan baik oleh pengurus, mohon konfirmasi jadwal terlebih dahulu via WhatsApp 0852-1073-8001." },
-      { q: "Kurikulum apa yang digunakan dan apakah santri mendapatkan ijazah formal nasional?", a: "Pembelajaran mengintegrasikan tiga kurikulum: Kurikulum Kedikatan nasional (SMA), Kepesantrenan/Diniyah, dan Kurikulum Khas Peradaban (Leadership & Entrepreneurship). Selama masa transisi izin dinas, operasional SMA menginduk ke SMAN 1 Karangnunggal sehingga kegiatan KBM mengacu pada standar sekolah negeri." }];
+      { q: "Kurikulum apa yang digunakan dan apakah santri mendapatkan ijazah formal nasional?", a: "Pembelajaran mengintegrasikan tiga kurikulum: Kurikulum Nasional (SMA), Kepesantrenan/Diniyah, dan Kurikulum Khas Peradaban (Leadership & Entrepreneurship). Selama masa transisi izin dinas, operasional SMA menginduk ke SMAN 1 Karangnunggal sehingga kegiatan KBM mengacu pada standar sekolah negeri." }];
 
     const strukturYayasan = [
       { jabatan: "Ketua Dewan Pembina", nama: "Prof. Dr. Aris Munandar, M.Si", peran: "Pembina" },
@@ -918,6 +892,19 @@
         showToast("Backend belum dikonfigurasi. Hubungi pengurus untuk konfirmasi wakaf.");
         return;
       }
+      const donorName = document.getElementById("input-nama").value.trim();
+      if (calcNominal < 1000 || calcNominal > 1000000000) {
+        showToast("Nominal konfirmasi antara Rp1.000 dan Rp1.000.000.000. Untuk nominal lebih besar, hubungi pengurus via WhatsApp.");
+        return;
+      }
+      if (/(https?:\/\/|www\.|[<>])/i.test(donorName)) {
+        showToast("Nama donatur tidak boleh berisi tautan.");
+        return;
+      }
+      if (document.getElementById("input-website").value) {
+        return;
+      }
+
       const waWindow = window.open("about:blank", "_blank");
       if (!waWindow) {
         showToast("Izinkan pop-up untuk melanjutkan konfirmasi WhatsApp.");
@@ -929,7 +916,7 @@
       try {
         const { error } = await supabaseClient.from("donations").insert({
           instrument: calcInstrument,
-          donor_name: document.getElementById("input-nama").value.trim() || "Hamba Allah",
+          donor_name: donorName || "Hamba Allah",
           amount: calcNominal,
           program: calcProgram,
           bank: calcBank.bank,
@@ -940,7 +927,16 @@
         showToast("Konfirmasi tersimpan. Silakan lanjutkan melalui WhatsApp.");
       } catch (error) {
         waWindow.close();
-        showToast(error.message || "Tidak dapat menyimpan konfirmasi. Coba lagi.");
+        const message = String(error?.message || "");
+        if (message.startsWith("Terlalu banyak") || message.startsWith("Formulir konfirmasi")) {
+          showToast(message);
+        } else if (message.includes("donations_amount_check")) {
+          showToast("Nominal konfirmasi antara Rp1.000 dan Rp1.000.000.000.");
+        } else if (message.includes("donations_donor_name")) {
+          showToast("Nama donatur tidak boleh berisi tautan.");
+        } else {
+          showToast("Konfirmasi belum tersimpan. Silakan coba lagi atau hubungi pengurus via WhatsApp.");
+        }
       } finally {
         donationSubmitting = false;
       }
@@ -1014,7 +1010,7 @@
         const suf = el.dataset.suffix || "";
         const t0 = performance.now(), dur = 1600;
         const tick = (t) => {
-          const p = Math.min(1, (t - t0) / dur);
+          const p = Math.min(1, Math.max(0, (t - t0) / dur));
           const eased = 1 - Math.pow(1 - p, 4);
           el.textContent = (to * eased).toLocaleString("id-ID", { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
           if (p < 1) requestAnimationFrame(tick);
