@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin — Yayasan Pesantren Peradaban Assalam</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #172033; background: #f5f3ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem max(1rem, calc((100% - 1100px) / 2)); color: #f8f6f2; background: #091329; }
+    h1, h2 { margin: 0; }
+    h1 { font-size: 1.15rem; }
+    h2 { font-size: 1.1rem; margin-bottom: 1rem; }
+    main { width: min(1100px, calc(100% - 2rem)); margin: 2rem auto; }
+    section, .stat { border: 1px solid #e4ded2; border-radius: 1rem; background: white; box-shadow: 0 5px 20px #1720330b; }
+    section { padding: 1.25rem; margin: 1rem 0; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: .75rem; }
+    .stat { padding: 1rem; }
+    .stat span { display: block; color: #687184; font-size: .85rem; }
+    .stat strong { display: block; margin-top: .35rem; font-size: 1.35rem; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    form { display: grid; gap: .8rem; }
+    label { display: grid; gap: .35rem; font-weight: 600; font-size: .9rem; }
+    input, textarea, select, button { font: inherit; }
+    input, textarea, select { width: 100%; padding: .7rem .8rem; border: 1px solid #d5d9e0; border-radius: .6rem; background: white; }
+    textarea { min-height: 120px; resize: vertical; }
+    button { padding: .65rem 1rem; border: 0; border-radius: .6rem; color: white; background: #16315d; font-weight: 700; cursor: pointer; }
+    button.secondary { background: #546071; }
+    button:hover { filter: brightness(1.12); }
+    .error { min-height: 1.25rem; color: #b42318; font-size: .9rem; }
+    .muted { color: #687184; font-size: .9rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td { padding: .75rem .6rem; border-bottom: 1px solid #ece8e1; text-align: left; vertical-align: top; font-size: .87rem; }
+    th { color: #5b6575; font-size: .76rem; text-transform: uppercase; letter-spacing: .04em; }
+    td select { min-width: 125px; padding: .45rem; }
+    .brand { display: flex; align-items: center; gap: .7rem; color: inherit; text-decoration: none; }
+    .brand img { width: 40px; height: 40px; border-radius: .7rem; background: white; padding: 3px; -o-object-fit: contain; object-fit: contain; border: 1px solid #c5a05980; }
+    .header-actions { display: flex; align-items: center; gap: .75rem; }
+    .back-link { color: #e2c275; font-weight: 600; font-size: .9rem; text-decoration: none; white-space: nowrap; padding: .5rem 0; }
+    .back-link:hover { text-decoration: underline; }
+    [hidden] { display: none !important; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }
+    .hint { font-weight: 400; color: #687184; font-size: .82rem; }
+    .ok { color: #067647; }
+    .laporan-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid #ece8e1; }
+    .laporan-row p { margin: .2rem 0 0; white-space: pre-line; font-size: .87rem; color: #3b4556; }
+    button.danger { background: #b42318; }
+    td.wrap { white-space: pre-line; }
+    @media (max-width: 600px) { header { align-items: center; } .row { align-items: flex-start; } h1 { font-size: 1rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/ruslanudin/yayasanppa/uji-tampilan/">
+      <img src="/ruslanudin/yayasanppa/uji-tampilan/logo-yayasan.jpg" alt="" width="40" height="40" />
+      <h1>Panel Admin Yayasan PPA</h1>
+    </a>
+    <div class="header-actions">
+      <a class="back-link" href="/ruslanudin/yayasanppa/uji-tampilan/">&larr; Kembali ke situs</a>
+      <button id="logout-button" class="secondary" type="button" hidden>Keluar</button>
+    </div>
+  </header>
+  <main>
+    <section id="login-panel">
+      <h2>Masuk sebagai pengurus</h2>
+      <form id="login-form">
+        <label>Email admin<input name="email" type="email" autocomplete="username" required></label>
+        <label>Kata sandi<input name="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Masuk</button>
+      </form>
+      <p class="error" id="login-error" role="alert"></p>
+      <p class="muted">Masuk memakai akun pengurus yang dibuat di Supabase. Akses panel diberikan khusus oleh administrator proyek.</p>
+    </section>
+
+    <div id="dashboard" hidden>
+      <section>
+        <h2>Rekap konfirmasi wakaf</h2>
+        <div class="stats">
+          <div class="stat"><span>Total konfirmasi</span><strong id="stat-total">0</strong></div>
+          <div class="stat"><span>Menunggu verifikasi</span><strong id="stat-pending">0</strong></div>
+          <div class="stat"><span>Terkonfirmasi</span><strong id="stat-confirmed">0</strong></div>
+          <div class="stat"><span>Ditolak</span><strong id="stat-rejected">0</strong></div>
+          <div class="stat"><span>Total terverifikasi</span><strong id="stat-amount">Rp0</strong></div>
+        </div>
+      </section>
+      <section>
+        <h2>Konten halaman utama</h2>
+        <form id="content-form">
+          <label>Pesan keterbukaan pengurus<textarea name="transparencyMessage" minlength="20" maxlength="1200" required></textarea></label>
+          <label>Nomor WhatsApp (format internasional tanpa +)<input name="whatsappNumber" inputmode="numeric" pattern="[0-9]{8,15}" required></label>
+          <div><button type="submit">Simpan konten</button></div>
+        </form>
+        <p class="error" id="content-error" role="alert"></p>
+      </section>
+      <section>
+        <div class="row"><h2>Daftar konfirmasi</h2><button id="refresh-button" class="secondary" type="button">Muat ulang</button></div>
+        <p class="muted">Konfirmasi dari pengunjung belum membuktikan dana telah diterima. Ubah status hanya setelah pemeriksaan rekening.</p>
+        <p class="error" id="donations-error" role="alert"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Waktu</th><th>Donatur</th><th>Nominal</th><th>Jenis dana, program & rekening</th><th>Status</th></tr></thead>
+            <tbody id="donations-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="bintang-panel">
+        <div class="row"><h2>Bintang Peradaban (orang tua asuh)</h2><a class="muted" href="/ruslanudin/yayasanppa/uji-tampilan/bintang-peradaban/" target="_blank" rel="noopener">Buka halaman</a></div>
+        <p class="error" id="bintang-error" role="alert"></p>
+        <form id="bintang-form">
+          <div class="grid-2">
+            <label>Kursi yang sudah ditanggung<input name="kursiTerdanai" type="number" min="0" max="1000" required></label>
+            <label>Target kursi<input name="targetKursi" type="number" min="1" max="1000" required></label>
+            <label>Santri asuh yang sudah belajar<input name="santriAsuh" type="number" min="0" max="1000" required></label>
+          </div>
+          <p class="muted" id="bintang-hint"></p>
+          <div class="grid-2">
+            <label>Bank rekening program<input name="rekeningBank" maxlength="80" required></label>
+            <label>Nomor rekening<input name="rekeningNomor" inputmode="numeric" pattern="[0-9]{6,20}" required></label>
+            <label>Atas nama<input name="rekeningAn" maxlength="120" required></label>
+          </div>
+          <label>Tautan proposal PDF <span class="hint">(alamat https, misalnya tautan Google Drive yang bisa dibuka umum; kosongkan bila belum siap)</span><input name="proposalUrl" type="url" pattern="https://.+" maxlength="500"></label>
+          <div><button type="submit">Simpan pengaturan</button></div>
+        </form>
+        <p class="error" id="bintang-form-msg" role="status"></p>
+      </section>
+
+      <section>
+        <h2>Komitmen orang tua asuh</h2>
+        <p class="muted">Hubungi setiap pendaftar, lalu ubah statusnya. Komitmen berstatus Aktif dipakai untuk menghitung perkiraan kursi di atas.</p>
+        <p class="error" id="komitmen-error" role="alert"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Waktu</th><th>Donatur</th><th>Kontak</th><th>Komitmen</th><th>Catatan</th><th>Status</th></tr></thead>
+            <tbody id="komitmen-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>Laporan untuk donatur</h2>
+        <p class="muted">Laporan tampil untuk umum di halaman Bintang Peradaban. Jangan memuat nama santri atau data pribadi donatur.</p>
+        <form id="laporan-form">
+          <div class="grid-2">
+            <label>Judul<input name="judul" minlength="3" maxlength="150" required placeholder="Laporan keuangan semester 1"></label>
+            <label>Periode<input name="periode" minlength="3" maxlength="60" required placeholder="Juli–Desember 2027"></label>
+          </div>
+          <label>Ringkasan<textarea name="ringkasan" minlength="10" maxlength="2000" required></textarea></label>
+          <div class="grid-2">
+            <label>Dana masuk (Rp, boleh kosong)<input name="danaMasuk" inputmode="numeric"></label>
+            <label>Dana terpakai (Rp, boleh kosong)<input name="danaTerpakai" inputmode="numeric"></label>
+          </div>
+          <label>Tautan laporan lengkap <span class="hint">(https, boleh kosong)</span><input name="tautan" type="url" pattern="https://.+" maxlength="500"></label>
+          <div><button type="submit">Terbitkan laporan</button></div>
+        </form>
+        <p class="error" id="laporan-msg" role="status"></p>
+        <div id="laporan-admin-list"></div>
+      </section>
+    </div>
+  </main>
+  <script src="/ruslanudin/yayasanppa/uji-tampilan/vendor/supabase-js-2.120.1.js"></script>
+  <script src="/ruslanudin/yayasanppa/uji-tampilan/supabase-config.js"></script>
+  <script>
+    const loginPanel = document.getElementById("login-panel");
+    const dashboard = document.getElementById("dashboard");
+    const logoutButton = document.getElementById("logout-button");
+    const currency = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 });
+    const configReady =
+      typeof window.SUPABASE_URL === "string" &&
+      typeof window.SUPABASE_ANON_KEY === "string" &&
+      !window.SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
+      !window.SUPABASE_ANON_KEY.includes("YOUR_SUPABASE") &&
+      typeof window.supabase?.createClient === "function";
+    const supabaseClient = configReady
+      ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
+      : null;
+
+    function showDashboard(show) {
+      loginPanel.hidden = show;
+      dashboard.hidden = !show;
+      logoutButton.hidden = !show;
+    }
+
+    async function loadDashboard() {
+      const [summaryResult, donationsResult, contentResult] = await Promise.all([
+        supabaseClient.rpc("admin_donation_summary"),
+        supabaseClient
+          .from("donations")
+          .select("id, donor_name, amount, instrument, program, bank, bank_account, status, created_at")
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false })
+          .limit(100),
+        supabaseClient
+          .from("site_content")
+          .select("transparency_message, whatsapp_number")
+          .eq("id", true)
+          .single(),
+      ]);
+      for (const result of [summaryResult, donationsResult, contentResult]) {
+        if (result.error) throw result.error;
+      }
+      const summary = summaryResult.data[0];
+      const donations = donationsResult.data;
+      const content = contentResult.data;
+      document.getElementById("stat-total").textContent = summary.total;
+      document.getElementById("stat-pending").textContent = summary.pending;
+      document.getElementById("stat-confirmed").textContent = summary.confirmed;
+      document.getElementById("stat-rejected").textContent = summary.rejected;
+      document.getElementById("stat-amount").textContent = currency.format(Number(summary.confirmed_amount));
+      const contentForm = document.getElementById("content-form");
+      contentForm.elements.transparencyMessage.value = content.transparency_message;
+      contentForm.elements.whatsappNumber.value = content.whatsapp_number;
+
+      const body = document.getElementById("donations-body");
+      body.replaceChildren();
+      for (const donation of donations) {
+        const row = document.createElement("tr");
+        const date = new Date(donation.created_at).toLocaleString("id-ID");
+        const jenisDana = donation.instrument === "wakaf" ? "WAKAF" : "INFAQ & SEDEKAH";
+        const programText = `${jenisDana} — ${donation.program}\n${donation.bank} — ${donation.bank_account}`;
+        for (const value of [date, donation.donor_name, currency.format(donation.amount), programText]) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          row.append(cell);
+        }
+        const statusCell = document.createElement("td");
+        const statusSelect = document.createElement("select");
+        statusSelect.setAttribute("aria-label", `Status donasi ${donation.id}`);
+        for (const [value, label] of [["pending", "Menunggu"], ["confirmed", "Terkonfirmasi"], ["rejected", "Ditolak"]]) {
+          const option = document.createElement("option");
+          option.value = value;
+          option.textContent = label;
+          option.selected = donation.status === value;
+          statusSelect.append(option);
+        }
+        statusSelect.addEventListener("change", async () => {
+          statusSelect.disabled = true;
+          try {
+            const { error } = await supabaseClient
+              .from("donations")
+              .update({ status: statusSelect.value })
+              .eq("id", donation.id);
+            if (error) throw error;
+            await loadDashboard();
+          } catch (error) {
+            document.getElementById("donations-error").textContent = error.message;
+            statusSelect.disabled = false;
+          }
+        });
+        statusCell.append(statusSelect);
+        row.append(statusCell);
+        body.append(row);
+      }
+    }
+
+    // ---------- Bintang Peradaban ----------
+    const SEAT_PRICE = 750000;
+    const skemaLabel = { penuh: "Penuh", bersama: "Bersama", bebas: "Donasi bebas" };
+    const frekLabel = { bulanan: "bayar bulanan", semester: "bayar per semester", tahunan: "bayar per tahun", sekali: "sekali" };
+    const lamaLabel = { sampai_lulus: "sampai santri lulus", sekali: "sekali", 6: "6 bulan", 12: "12 bulan", 24: "24 bulan" };
+    const digitsOrNull = (v) => { const d = String(v || "").replace(/\D/g, ""); return d ? Number(d) : null; };
+
+    async function loadBintang() {
+      const errorElement = document.getElementById("bintang-error");
+      errorElement.textContent = "";
+      const [settingsResult, komitmenResult, laporanResult] = await Promise.all([
+        supabaseClient.from("bintang_settings")
+          .select("target_kursi, kursi_terdanai, santri_asuh, rekening_bank, rekening_nomor, rekening_atas_nama, proposal_url")
+          .eq("id", true).maybeSingle(),
+        supabaseClient.from("bintang_komitmen")
+          .select("id, nama, kontak, domisili, skema, nominal, frekuensi, lama_komitmen, tampilkan_nama, catatan, status, created_at")
+          .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(200),
+        supabaseClient.from("bintang_laporan")
+          .select("id, judul, periode, ringkasan, dana_masuk, dana_terpakai, tautan, created_at")
+          .order("created_at", { ascending: false }).limit(50),
+      ]);
+      for (const result of [settingsResult, komitmenResult, laporanResult]) {
+        if (result.error) {
+          const missing = /bintang_|does not exist|schema cache/i.test(result.error.message || "");
+          errorElement.textContent = missing
+            ? "Tabel Bintang Peradaban belum ada. Jalankan supabase/migrations/20261223100000_bintang_peradaban.sql di Supabase SQL Editor."
+            : result.error.message;
+          return;
+        }
+      }
+      const s = settingsResult.data || {};
+      const f = document.getElementById("bintang-form");
+      f.elements.kursiTerdanai.value = s.kursi_terdanai ?? 0;
+      f.elements.targetKursi.value = s.target_kursi ?? 30;
+      f.elements.santriAsuh.value = s.santri_asuh ?? 0;
+      f.elements.rekeningBank.value = s.rekening_bank || "";
+      f.elements.rekeningNomor.value = s.rekening_nomor || "";
+      f.elements.rekeningAn.value = s.rekening_atas_nama || "";
+      f.elements.proposalUrl.value = s.proposal_url || "";
+
+      const rows = komitmenResult.data;
+      const monthly = rows
+        .filter((r) => r.status === "aktif" && r.frekuensi !== "sekali" && r.skema !== "bebas")
+        .reduce((sum, r) => sum + Number(r.nominal), 0);
+      const baru = rows.filter((r) => r.status === "baru").length;
+      document.getElementById("bintang-hint").textContent =
+        `Komitmen aktif (penuh dan bersama): ${currency.format(monthly)} per bulan, cukup untuk ${Math.floor(monthly / SEAT_PRICE)} kursi. ${baru} komitmen baru belum dihubungi.`;
+
+      const body = document.getElementById("komitmen-body");
+      body.replaceChildren();
+      for (const r of rows) {
+        const tr = document.createElement("tr");
+        const nominalText = `${currency.format(r.nominal)}${r.frekuensi === "sekali" ? "" : "/bulan"}`;
+        const values = [
+          new Date(r.created_at).toLocaleString("id-ID"),
+          `${r.nama}${r.domisili ? `\n${r.domisili}` : ""}\n${r.tampilkan_nama ? "Nama boleh dicantumkan" : "Ditulis Hamba Allah"}`,
+          r.kontak,
+          `${skemaLabel[r.skema] || r.skema} — ${nominalText}\n${frekLabel[r.frekuensi] || r.frekuensi}, ${lamaLabel[r.lama_komitmen] || r.lama_komitmen}`,
+          r.catatan || "",
+        ];
+        for (const v of values) { const td = document.createElement("td"); td.className = "wrap"; td.textContent = v; tr.append(td); }
+        const td = document.createElement("td");
+        const sel = document.createElement("select");
+        sel.setAttribute("aria-label", `Status komitmen ${r.id}`);
+        for (const [value, label] of [["baru", "Baru"], ["dihubungi", "Sudah dihubungi"], ["aktif", "Aktif"], ["batal", "Batal"]]) {
+          const o = document.createElement("option"); o.value = value; o.textContent = label; o.selected = r.status === value; sel.append(o);
+        }
+        sel.addEventListener("change", async () => {
+          sel.disabled = true;
+          const { error } = await supabaseClient.from("bintang_komitmen").update({ status: sel.value }).eq("id", r.id);
+          if (error) { document.getElementById("komitmen-error").textContent = error.message; sel.disabled = false; return; }
+          await loadBintang();
+        });
+        td.append(sel); tr.append(td); body.append(tr);
+      }
+
+      const list = document.getElementById("laporan-admin-list");
+      list.replaceChildren();
+      for (const l of laporanResult.data) {
+        const row = document.createElement("div");
+        row.className = "laporan-row";
+        const info = document.createElement("div");
+        const title = document.createElement("strong"); title.textContent = `${l.judul} (${l.periode})`;
+        const text = document.createElement("p"); text.textContent = l.ringkasan;
+        info.append(title, text);
+        const del = document.createElement("button");
+        del.type = "button"; del.className = "danger"; del.textContent = "Hapus";
+        del.addEventListener("click", async () => {
+          if (!confirm(`Hapus laporan "${l.judul}" dari halaman?`)) return;
+          const { error } = await supabaseClient.from("bintang_laporan").delete().eq("id", l.id);
+          document.getElementById("laporan-msg").textContent = error ? error.message : "Laporan dihapus.";
+          await loadBintang();
+        });
+        row.append(info, del);
+        list.append(row);
+      }
+    }
+
+    document.getElementById("bintang-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const msg = document.getElementById("bintang-form-msg");
+      msg.textContent = "";
+      const f = event.currentTarget;
+      const target = Number(f.elements.targetKursi.value);
+      const funded = Number(f.elements.kursiTerdanai.value);
+      if (funded > target) { msg.textContent = "Kursi yang ditanggung tidak boleh melebihi target kursi."; return; }
+      const { error } = await supabaseClient.from("bintang_settings").update({
+        kursi_terdanai: funded,
+        target_kursi: target,
+        santri_asuh: Number(f.elements.santriAsuh.value),
+        rekening_bank: f.elements.rekeningBank.value.trim(),
+        rekening_nomor: f.elements.rekeningNomor.value.replace(/\D/g, ""),
+        rekening_atas_nama: f.elements.rekeningAn.value.trim(),
+        proposal_url: f.elements.proposalUrl.value.trim() || null,
+      }).eq("id", true);
+      msg.textContent = error ? error.message : "Pengaturan Bintang Peradaban disimpan.";
+    });
+
+    document.getElementById("laporan-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const msg = document.getElementById("laporan-msg");
+      msg.textContent = "";
+      const f = event.currentTarget;
+      const { error } = await supabaseClient.from("bintang_laporan").insert({
+        judul: f.elements.judul.value.trim(),
+        periode: f.elements.periode.value.trim(),
+        ringkasan: f.elements.ringkasan.value.trim(),
+        dana_masuk: digitsOrNull(f.elements.danaMasuk.value),
+        dana_terpakai: digitsOrNull(f.elements.danaTerpakai.value),
+        tautan: f.elements.tautan.value.trim() || null,
+      });
+      if (error) { msg.textContent = error.message; return; }
+      f.reset();
+      msg.textContent = "Laporan terbit di halaman Bintang Peradaban.";
+      await loadBintang();
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const errorElement = document.getElementById("login-error");
+      errorElement.textContent = "";
+      const form = event.currentTarget;
+      try {
+        if (!supabaseClient) throw new Error("Isi URL dan anon/publishable key Supabase di public/supabase-config.js.");
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+          email: form.elements.email.value,
+          password: form.elements.password.value,
+        });
+        if (error) throw error;
+        const { data: adminRecord, error: adminError } = await supabaseClient
+          .from("admins")
+          .select("user_id")
+          .eq("user_id", data.user.id)
+          .maybeSingle();
+        if (adminError) throw adminError;
+        if (!adminRecord) {
+          await supabaseClient.auth.signOut();
+          throw new Error("Akun ini belum diberi akses admin.");
+        }
+        showDashboard(true);
+        await loadDashboard();
+        loadBintang().catch((e) => { document.getElementById("bintang-error").textContent = e.message; });
+      } catch (error) {
+        showDashboard(false);
+        errorElement.textContent = error.message;
+      }
+    });
+
+    document.getElementById("content-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const errorElement = document.getElementById("content-error");
+      errorElement.textContent = "";
+      const form = event.currentTarget;
+      try {
+        const { error } = await supabaseClient
+          .from("site_content")
+          .update({
+            transparency_message: form.elements.transparencyMessage.value.trim(),
+            whatsapp_number: form.elements.whatsappNumber.value.trim(),
+          })
+          .eq("id", true);
+        if (error) throw error;
+        errorElement.textContent = "Konten berhasil disimpan.";
+      } catch (error) {
+        errorElement.textContent = error.message;
+      }
+    });
+
+    document.getElementById("refresh-button").addEventListener("click", async () => {
+      const errorElement = document.getElementById("donations-error");
+      errorElement.textContent = "";
+      try {
+        await loadDashboard();
+        await loadBintang();
+      } catch (error) {
+        errorElement.textContent = error.message;
+      }
+    });
+
+    logoutButton.addEventListener("click", async () => {
+      const { error } = await supabaseClient.auth.signOut();
+      if (error) {
+        document.getElementById("login-error").textContent = error.message;
+        return;
+      }
+      showDashboard(false);
+    });
+
+    async function restoreSession() {
+      if (!supabaseClient) return;
+      const { data, error } = await supabaseClient.auth.getSession();
+      if (error) {
+        document.getElementById("login-error").textContent = error.message;
+        return;
+      }
+      if (!data.session) return;
+      const { data: adminRecord, error: adminError } = await supabaseClient
+        .from("admins")
+        .select("user_id")
+        .eq("user_id", data.session.user.id)
+        .maybeSingle();
+      if (adminError) {
+        document.getElementById("login-error").textContent = adminError.message;
+        await supabaseClient.auth.signOut();
+        return;
+      }
+      if (!adminRecord) {
+        await supabaseClient.auth.signOut();
+        return;
+      }
+      showDashboard(true);
+      try {
+        await loadDashboard();
+      } catch (loadError) {
+        document.getElementById("donations-error").textContent = loadError.message;
+      }
+      loadBintang().catch((e) => { document.getElementById("bintang-error").textContent = e.message; });
+    }
+
+    if (!configReady) {
+      document.getElementById("login-error").textContent =
+        "Konfigurasi Supabase belum diisi. Lengkapi public/supabase-config.js terlebih dahulu.";
+    } else {
+      restoreSession().catch((error) => {
+        document.getElementById("login-error").textContent = error.message;
+      });
+    }
+  </script>
+</body>
+</html>
