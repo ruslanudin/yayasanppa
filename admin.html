@@ -42,13 +42,6 @@
     .back-link { color: #e2c275; font-weight: 600; font-size: .9rem; text-decoration: none; white-space: nowrap; padding: .5rem 0; }
     .back-link:hover { text-decoration: underline; }
     [hidden] { display: none !important; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }
-    .hint { font-weight: 400; color: #687184; font-size: .82rem; }
-    .ok { color: #067647; }
-    .laporan-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid #ece8e1; }
-    .laporan-row p { margin: .2rem 0 0; white-space: pre-line; font-size: .87rem; color: #3b4556; }
-    button.danger { background: #b42318; }
-    td.wrap { white-space: pre-line; }
     @media (max-width: 600px) { header { align-items: center; } .row { align-items: flex-start; } h1 { font-size: 1rem; } }
   </style>
 </head>
@@ -105,59 +98,6 @@
             <tbody id="donations-body"></tbody>
           </table>
         </div>
-      </section>
-
-      <section id="bintang-panel">
-        <div class="row"><h2>Bintang Peradaban (orang tua asuh)</h2><a class="muted" href="/ruslanudin/yayasanppa/uji-tampilan/bintang-peradaban/" target="_blank" rel="noopener">Buka halaman</a></div>
-        <p class="error" id="bintang-error" role="alert"></p>
-        <form id="bintang-form">
-          <div class="grid-2">
-            <label>Kursi yang sudah ditanggung<input name="kursiTerdanai" type="number" min="0" max="1000" required></label>
-            <label>Target kursi<input name="targetKursi" type="number" min="1" max="1000" required></label>
-            <label>Santri asuh yang sudah belajar<input name="santriAsuh" type="number" min="0" max="1000" required></label>
-          </div>
-          <p class="muted" id="bintang-hint"></p>
-          <div class="grid-2">
-            <label>Bank rekening program<input name="rekeningBank" maxlength="80" required></label>
-            <label>Nomor rekening<input name="rekeningNomor" inputmode="numeric" pattern="[0-9]{6,20}" required></label>
-            <label>Atas nama<input name="rekeningAn" maxlength="120" required></label>
-          </div>
-          <label>Tautan proposal PDF <span class="hint">(alamat https, misalnya tautan Google Drive yang bisa dibuka umum; kosongkan bila belum siap)</span><input name="proposalUrl" type="url" pattern="https://.+" maxlength="500"></label>
-          <div><button type="submit">Simpan pengaturan</button></div>
-        </form>
-        <p class="error" id="bintang-form-msg" role="status"></p>
-      </section>
-
-      <section>
-        <h2>Komitmen orang tua asuh</h2>
-        <p class="muted">Hubungi setiap pendaftar, lalu ubah statusnya. Komitmen berstatus Aktif dipakai untuk menghitung perkiraan kursi di atas.</p>
-        <p class="error" id="komitmen-error" role="alert"></p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Waktu</th><th>Donatur</th><th>Kontak</th><th>Komitmen</th><th>Catatan</th><th>Status</th></tr></thead>
-            <tbody id="komitmen-body"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section>
-        <h2>Laporan untuk donatur</h2>
-        <p class="muted">Laporan tampil untuk umum di halaman Bintang Peradaban. Jangan memuat nama santri atau data pribadi donatur.</p>
-        <form id="laporan-form">
-          <div class="grid-2">
-            <label>Judul<input name="judul" minlength="3" maxlength="150" required placeholder="Laporan keuangan semester 1"></label>
-            <label>Periode<input name="periode" minlength="3" maxlength="60" required placeholder="Juli–Desember 2027"></label>
-          </div>
-          <label>Ringkasan<textarea name="ringkasan" minlength="10" maxlength="2000" required></textarea></label>
-          <div class="grid-2">
-            <label>Dana masuk (Rp, boleh kosong)<input name="danaMasuk" inputmode="numeric"></label>
-            <label>Dana terpakai (Rp, boleh kosong)<input name="danaTerpakai" inputmode="numeric"></label>
-          </div>
-          <label>Tautan laporan lengkap <span class="hint">(https, boleh kosong)</span><input name="tautan" type="url" pattern="https://.+" maxlength="500"></label>
-          <div><button type="submit">Terbitkan laporan</button></div>
-        </form>
-        <p class="error" id="laporan-msg" role="status"></p>
-        <div id="laporan-admin-list"></div>
       </section>
     </div>
   </main>
@@ -256,143 +196,6 @@
       }
     }
 
-    // ---------- Bintang Peradaban ----------
-    const SEAT_PRICE = 750000;
-    const skemaLabel = { penuh: "Penuh", bersama: "Bersama", bebas: "Donasi bebas" };
-    const frekLabel = { bulanan: "bayar bulanan", semester: "bayar per semester", tahunan: "bayar per tahun", sekali: "sekali" };
-    const lamaLabel = { sampai_lulus: "sampai santri lulus", sekali: "sekali", 6: "6 bulan", 12: "12 bulan", 24: "24 bulan" };
-    const digitsOrNull = (v) => { const d = String(v || "").replace(/\D/g, ""); return d ? Number(d) : null; };
-
-    async function loadBintang() {
-      const errorElement = document.getElementById("bintang-error");
-      errorElement.textContent = "";
-      const [settingsResult, komitmenResult, laporanResult] = await Promise.all([
-        supabaseClient.from("bintang_settings")
-          .select("target_kursi, kursi_terdanai, santri_asuh, rekening_bank, rekening_nomor, rekening_atas_nama, proposal_url")
-          .eq("id", true).maybeSingle(),
-        supabaseClient.from("bintang_komitmen")
-          .select("id, nama, kontak, domisili, skema, nominal, frekuensi, lama_komitmen, tampilkan_nama, catatan, status, created_at")
-          .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(200),
-        supabaseClient.from("bintang_laporan")
-          .select("id, judul, periode, ringkasan, dana_masuk, dana_terpakai, tautan, created_at")
-          .order("created_at", { ascending: false }).limit(50),
-      ]);
-      for (const result of [settingsResult, komitmenResult, laporanResult]) {
-        if (result.error) {
-          const missing = /bintang_|does not exist|schema cache/i.test(result.error.message || "");
-          errorElement.textContent = missing
-            ? "Tabel Bintang Peradaban belum ada. Jalankan supabase/migrations/20261223100000_bintang_peradaban.sql di Supabase SQL Editor."
-            : result.error.message;
-          return;
-        }
-      }
-      const s = settingsResult.data || {};
-      const f = document.getElementById("bintang-form");
-      f.elements.kursiTerdanai.value = s.kursi_terdanai ?? 0;
-      f.elements.targetKursi.value = s.target_kursi ?? 30;
-      f.elements.santriAsuh.value = s.santri_asuh ?? 0;
-      f.elements.rekeningBank.value = s.rekening_bank || "";
-      f.elements.rekeningNomor.value = s.rekening_nomor || "";
-      f.elements.rekeningAn.value = s.rekening_atas_nama || "";
-      f.elements.proposalUrl.value = s.proposal_url || "";
-
-      const rows = komitmenResult.data;
-      const monthly = rows
-        .filter((r) => r.status === "aktif" && r.frekuensi !== "sekali" && r.skema !== "bebas")
-        .reduce((sum, r) => sum + Number(r.nominal), 0);
-      const baru = rows.filter((r) => r.status === "baru").length;
-      document.getElementById("bintang-hint").textContent =
-        `Komitmen aktif (penuh dan bersama): ${currency.format(monthly)} per bulan, cukup untuk ${Math.floor(monthly / SEAT_PRICE)} kursi. ${baru} komitmen baru belum dihubungi.`;
-
-      const body = document.getElementById("komitmen-body");
-      body.replaceChildren();
-      for (const r of rows) {
-        const tr = document.createElement("tr");
-        const nominalText = `${currency.format(r.nominal)}${r.frekuensi === "sekali" ? "" : "/bulan"}`;
-        const values = [
-          new Date(r.created_at).toLocaleString("id-ID"),
-          `${r.nama}${r.domisili ? `\n${r.domisili}` : ""}\n${r.tampilkan_nama ? "Nama boleh dicantumkan" : "Ditulis Hamba Allah"}`,
-          r.kontak,
-          `${skemaLabel[r.skema] || r.skema} — ${nominalText}\n${frekLabel[r.frekuensi] || r.frekuensi}, ${lamaLabel[r.lama_komitmen] || r.lama_komitmen}`,
-          r.catatan || "",
-        ];
-        for (const v of values) { const td = document.createElement("td"); td.className = "wrap"; td.textContent = v; tr.append(td); }
-        const td = document.createElement("td");
-        const sel = document.createElement("select");
-        sel.setAttribute("aria-label", `Status komitmen ${r.id}`);
-        for (const [value, label] of [["baru", "Baru"], ["dihubungi", "Sudah dihubungi"], ["aktif", "Aktif"], ["batal", "Batal"]]) {
-          const o = document.createElement("option"); o.value = value; o.textContent = label; o.selected = r.status === value; sel.append(o);
-        }
-        sel.addEventListener("change", async () => {
-          sel.disabled = true;
-          const { error } = await supabaseClient.from("bintang_komitmen").update({ status: sel.value }).eq("id", r.id);
-          if (error) { document.getElementById("komitmen-error").textContent = error.message; sel.disabled = false; return; }
-          await loadBintang();
-        });
-        td.append(sel); tr.append(td); body.append(tr);
-      }
-
-      const list = document.getElementById("laporan-admin-list");
-      list.replaceChildren();
-      for (const l of laporanResult.data) {
-        const row = document.createElement("div");
-        row.className = "laporan-row";
-        const info = document.createElement("div");
-        const title = document.createElement("strong"); title.textContent = `${l.judul} (${l.periode})`;
-        const text = document.createElement("p"); text.textContent = l.ringkasan;
-        info.append(title, text);
-        const del = document.createElement("button");
-        del.type = "button"; del.className = "danger"; del.textContent = "Hapus";
-        del.addEventListener("click", async () => {
-          if (!confirm(`Hapus laporan "${l.judul}" dari halaman?`)) return;
-          const { error } = await supabaseClient.from("bintang_laporan").delete().eq("id", l.id);
-          document.getElementById("laporan-msg").textContent = error ? error.message : "Laporan dihapus.";
-          await loadBintang();
-        });
-        row.append(info, del);
-        list.append(row);
-      }
-    }
-
-    document.getElementById("bintang-form").addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const msg = document.getElementById("bintang-form-msg");
-      msg.textContent = "";
-      const f = event.currentTarget;
-      const target = Number(f.elements.targetKursi.value);
-      const funded = Number(f.elements.kursiTerdanai.value);
-      if (funded > target) { msg.textContent = "Kursi yang ditanggung tidak boleh melebihi target kursi."; return; }
-      const { error } = await supabaseClient.from("bintang_settings").update({
-        kursi_terdanai: funded,
-        target_kursi: target,
-        santri_asuh: Number(f.elements.santriAsuh.value),
-        rekening_bank: f.elements.rekeningBank.value.trim(),
-        rekening_nomor: f.elements.rekeningNomor.value.replace(/\D/g, ""),
-        rekening_atas_nama: f.elements.rekeningAn.value.trim(),
-        proposal_url: f.elements.proposalUrl.value.trim() || null,
-      }).eq("id", true);
-      msg.textContent = error ? error.message : "Pengaturan Bintang Peradaban disimpan.";
-    });
-
-    document.getElementById("laporan-form").addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const msg = document.getElementById("laporan-msg");
-      msg.textContent = "";
-      const f = event.currentTarget;
-      const { error } = await supabaseClient.from("bintang_laporan").insert({
-        judul: f.elements.judul.value.trim(),
-        periode: f.elements.periode.value.trim(),
-        ringkasan: f.elements.ringkasan.value.trim(),
-        dana_masuk: digitsOrNull(f.elements.danaMasuk.value),
-        dana_terpakai: digitsOrNull(f.elements.danaTerpakai.value),
-        tautan: f.elements.tautan.value.trim() || null,
-      });
-      if (error) { msg.textContent = error.message; return; }
-      f.reset();
-      msg.textContent = "Laporan terbit di halaman Bintang Peradaban.";
-      await loadBintang();
-    });
-
     document.getElementById("login-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const errorElement = document.getElementById("login-error");
@@ -417,7 +220,6 @@
         }
         showDashboard(true);
         await loadDashboard();
-        loadBintang().catch((e) => { document.getElementById("bintang-error").textContent = e.message; });
       } catch (error) {
         showDashboard(false);
         errorElement.textContent = error.message;
@@ -449,7 +251,6 @@
       errorElement.textContent = "";
       try {
         await loadDashboard();
-        await loadBintang();
       } catch (error) {
         errorElement.textContent = error.message;
       }
@@ -492,7 +293,6 @@
       } catch (loadError) {
         document.getElementById("donations-error").textContent = loadError.message;
       }
-      loadBintang().catch((e) => { document.getElementById("bintang-error").textContent = e.message; });
     }
 
     if (!configReady) {
