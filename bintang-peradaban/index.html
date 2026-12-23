@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bintang Peradaban: Program Orang Tua Asuh Santri | Yayasan Pesantren Peradaban Assalam</title>
+  <meta name="description" content="Bintang Peradaban mempertemukan anak berpotensi dari keluarga kurang mampu dengan orang tua asuh. Rp750.000 per bulan menanggung satu santri Pesantren Peradaban, dan donasi berapa pun diterima." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Yayasan Pesantren Peradaban Assalam" />
+  <meta property="og:url" content="https://ruslanudin.github.io/yayasanppa/bintang-peradaban/" />
+  <meta property="og:title" content="Bintang Peradaban: Program Orang Tua Asuh Santri" />
+  <meta property="og:description" content="Rp750.000 per bulan menanggung satu santri Pesantren Peradaban. Jadilah orang tua asuh." />
+  <meta property="og:image" content="https://ruslanudin.github.io/yayasanppa/bintang-peradaban/apel-santri.webp" />
+  <meta property="og:image:alt" content="Apel pagi santri Pesantren Peradaban di Desa Cintabodas" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/jpeg" href="%BASE_URL%logo-yayasan.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/tailwind.css" />
+  <style>
+    html { scroll-padding-top: 76px; }
+    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; line-height: 1.7; overflow-x: hidden; }
+    ::selection { background: #C5A059; color: #060D1E; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .pattern-star { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23C5A059' stroke-opacity='0.12'%3E%3Cpath d='M42 6l9.5 26.5L78 42l-26.5 9.5L42 78l-9.5-26.5L6 42l26.5-9.5z'/%3E%3Ccircle cx='42' cy='42' r='11'/%3E%3C/g%3E%3C/svg%3E"); background-size: 84px 84px; }
+    .pattern-star-light { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%239A7A38' stroke-opacity='0.12'%3E%3Cpath d='M42 6l9.5 26.5L78 42l-26.5 9.5L42 78l-9.5-26.5L6 42l26.5-9.5z'/%3E%3Ccircle cx='42' cy='42' r='11'/%3E%3C/g%3E%3C/svg%3E"); background-size: 84px 84px; }
+    .glass-dark { background: rgba(10,22,45,0.55); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid rgba(197,160,89,0.22); }
+    .arch-frame { border-radius: 10rem 10rem 1.25rem 1.25rem; }
+    .gold-sheen { background: linear-gradient(110deg, #9A7A38 0%, #E2C275 45%, #C5A059 60%, #9A7A38 100%); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s ease-in-out infinite; }
+    @keyframes sheen { 0%,100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+    .fade-up { opacity: 0; transform: translateY(18px); animation: fadeUp 1s cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) { .fade-up, .reveal { opacity: 1; transform: none; animation: none; transition: none; } .gold-sheen { animation: none; } }
+    #seat-grid { grid-template-columns: repeat(var(--c, 10), minmax(0, 1fr)); }
+    @media (min-width: 640px) { #seat-grid { grid-template-columns: repeat(var(--c-lg, 15), minmax(0, 1fr)); } }
+    .seat { transition: background-color .6s ease, border-color .6s ease, transform .6s ease; }
+    .seat.on { transform: scale(1.04); }
+    .choice input:checked + span { border-color: #E2C275; background: rgba(197,160,89,0.15); color: #E2C275; }
+    .choice input:focus-visible + span { outline: 2px solid #E2C275; outline-offset: 2px; }
+    .field { width: 100%; border-radius: 0.75rem; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.04); padding: 0.75rem 1rem; font-size: 0.875rem; color: #FAF8F5; }
+    .field::placeholder { color: #94a3b8; }
+    .field:focus { outline: none; border-color: rgba(197,160,89,0.7); }
+    .field:disabled { opacity: .6; }
+    select.field option { color: #060D1E; }
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: #060D1E; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(#C5A059, #9A7A38); border-radius: 999px; border: 2px solid #060D1E; }
+  </style>
+</head>
+<body class="bg-warm-white text-slate-800 font-jakarta">
+
+  <!-- ================= NAVBAR ================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-navy-deep/95 backdrop-blur-xl border-b border-gold-metal/20 shadow-deep">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="%BASE_URL%" class="flex items-center gap-3 group" aria-label="Kembali ke situs Yayasan Pesantren Peradaban Assalam">
+          <img src="%BASE_URL%logo-yayasan.jpg" alt="" class="h-10 w-10 rounded-xl border border-gold-metal/50 bg-white p-1 object-contain transition-transform group-hover:scale-105" />
+          <div class="leading-tight text-left">
+            <span class="block text-[10px] font-semibold tracking-[0.22em] uppercase text-gold-bright">Yayasan Pesantren</span>
+            <span class="block font-serifdisplay text-lg font-bold text-warm-white tracking-tight">Peradaban Assalam</span>
+          </div>
+        </a>
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Navigasi halaman Bintang Peradaban" id="desktop-nav">
+          <a href="#program" class="nav-item px-3.5 py-2 text-[13px] font-medium rounded-full text-slate-200 hover:text-gold-bright transition-colors">Program</a>
+          <a href="#kursi" class="nav-item px-3.5 py-2 text-[13px] font-medium rounded-full text-slate-200 hover:text-gold-bright transition-colors">Progres Kursi</a>
+          <a href="#seleksi" class="nav-item px-3.5 py-2 text-[13px] font-medium rounded-full text-slate-200 hover:text-gold-bright transition-colors">Seleksi</a>
+          <a href="#pesantren" class="nav-item px-3.5 py-2 text-[13px] font-medium rounded-full text-slate-200 hover:text-gold-bright transition-colors">Pesantren</a>
+          <a href="#laporan" class="nav-item px-3.5 py-2 text-[13px] font-medium rounded-full text-slate-200 hover:text-gold-bright transition-colors">Laporan</a>
+        </nav>
+        <div class="flex items-center gap-2.5">
+          <a href="#komitmen" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-gold-metal via-gold-bright to-gold-metal bg-[length:200%_auto] hover:bg-right text-navy-deep font-bold text-sm shadow-goldglow transition-all duration-500 active:scale-[0.97]">Jadi Orang Tua Asuh</a>
+          <button id="mobile-menu-btn" aria-expanded="false" aria-controls="mobile-menu" aria-label="Buka menu" class="lg:hidden p-2.5 rounded-xl bg-white/10 text-warm-white hover:bg-white/20 transition-colors">
+            <svg id="ic-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <svg id="ic-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-gold-metal/15 px-4 py-4 space-y-1">
+      <a href="#program" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-200 hover:bg-white/5">Program</a>
+      <a href="#kursi" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-200 hover:bg-white/5">Progres Kursi</a>
+      <a href="#seleksi" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-200 hover:bg-white/5">Kriteria & Seleksi</a>
+      <a href="#pesantren" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-200 hover:bg-white/5">Profil Pesantren</a>
+      <a href="#laporan" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-200 hover:bg-white/5">Laporan</a>
+      <a href="%BASE_URL%" class="mobile-link block px-4 py-3 rounded-xl font-medium text-slate-400 hover:bg-white/5">&larr; Situs Yayasan</a>
+      <a href="#komitmen" class="mobile-link block mt-2 text-center px-4 py-3.5 rounded-xl bg-gradient-to-r from-gold-metal to-gold-bright text-navy-deep font-bold">Jadi Orang Tua Asuh</a>
+    </div>
+  </header>
+
+  <main>
+  <!-- ================= HERO ================= -->
+  <section id="beranda" class="relative bg-abyss pattern-star overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-[34rem] h-[34rem] rounded-full bg-gold-metal/10 blur-[120px] pointer-events-none"></div>
+    <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-20 lg:pt-36 lg:pb-28">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <p class="fade-up inline-flex items-center gap-2.5 rounded-full px-4 py-1.5 glass-dark font-monoaccent text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.24em] text-gold-bright" style="animation-delay:.1s">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
+            Program Orang Tua Asuh Santri
+          </p>
+          <h1 class="fade-up mt-6 font-serifdisplay font-semibold tracking-tight text-[3rem] leading-[1.02] sm:text-7xl lg:text-[5.2rem] text-warm-white" style="animation-delay:.25s">
+            Bintang <span class="gold-sheen">Peradaban</span>
+          </h1>
+          <p class="fade-up mt-5 font-serifdisplay italic text-xl sm:text-2xl text-gold-bright/90" style="animation-delay:.4s">“Setiap santri asuh adalah bintang yang ingin kami terbitkan.”</p>
+          <p class="fade-up mt-5 max-w-xl mx-auto lg:mx-0 text-slate-300 text-base sm:text-lg leading-relaxed" style="animation-delay:.55s">
+            Banyak anak di Culamega dan Tasikmalaya Selatan rajin, cerdas dan ingin mondok, tetapi terhenti karena biaya. Jadilah orang tua asuh yang menanggung biaya bulanan satu santri Pesantren Peradaban sampai ia lulus.
+          </p>
+          <div class="fade-up mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5" style="animation-delay:.7s">
+            <a href="#komitmen" data-testid="hero-cta-komitmen" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-gold-metal via-gold-bright to-gold-metal bg-[length:200%_auto] hover:bg-right text-navy-deep font-bold text-sm sm:text-base shadow-goldglow transition-all duration-500 hover:scale-[1.03] active:scale-[0.98]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+              Jadi Orang Tua Asuh
+            </a>
+            <a href="#program" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full border border-gold-metal/50 text-gold-bright font-semibold text-sm sm:text-base hover:bg-gold-metal/10 transition-all duration-300 active:scale-[0.98]">Pelajari programnya</a>
+          </div>
+          <div class="fade-up mt-10 grid grid-cols-3 gap-2.5 sm:gap-3 max-w-2xl mx-auto lg:mx-0" style="animation-delay:.85s">
+            <div class="glass-dark rounded-2xl px-3 py-3.5 sm:px-4 text-center lg:text-left"><div class="font-monoaccent font-bold text-base sm:text-xl text-gold-bright tabular-nums">Rp750.000</div><div class="text-[11px] text-slate-300 mt-0.5 leading-snug">per bulan menanggung satu santri</div></div>
+            <div class="glass-dark rounded-2xl px-3 py-3.5 sm:px-4 text-center lg:text-left"><div class="font-monoaccent font-bold text-base sm:text-xl text-gold-bright tabular-nums" data-target-text>30 kursi</div><div class="text-[11px] text-slate-300 mt-0.5 leading-snug">santri asuh baru, TP 2027/2028</div></div>
+            <div class="glass-dark rounded-2xl px-3 py-3.5 sm:px-4 text-center lg:text-left"><div class="font-monoaccent font-bold text-base sm:text-xl text-gold-bright">Berapa pun</div><div class="text-[11px] text-slate-300 mt-0.5 leading-snug">diterima untuk dana bersama</div></div>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="fade-up relative mx-auto max-w-md" style="animation-delay:.4s">
+            <div class="arch-frame relative overflow-hidden border border-gold-metal/30 shadow-deep">
+              <img src="%BASE_URL%bintang-peradaban/apel-santri.webp" alt="Apel pagi santri putra dan putri di halaman Pesantren Peradaban" width="1280" height="961" class="w-full h-[360px] sm:h-[500px] object-cover" fetchpriority="high" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-transparent to-navy-deep/10"></div>
+              <div class="absolute inset-x-0 bottom-0 p-6">
+                <p class="font-serifdisplay text-xl text-warm-white font-semibold leading-snug">Pesantren Peradaban</p>
+                <p class="text-xs text-slate-300 mt-1">Desa Cintabodas, Kecamatan Culamega, Kabupaten Tasikmalaya</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROGRES KURSI ================= -->
+  <section id="kursi" class="relative py-16 sm:py-24 bg-warm-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal rounded-[2rem] border border-warm-stone bg-white shadow-lift p-6 sm:p-10">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] text-gold-antique">Progres Kursi Santri Asuh</p>
+            <h2 class="mt-3 font-serifdisplay text-3xl sm:text-4xl font-semibold tracking-tight text-navy-deep leading-tight">
+              <span id="seat-funded" class="tabular-nums">0</span> dari <span id="seat-target" class="tabular-nums">30</span> kursi sudah ditanggung
+            </h2>
+          </div>
+          <p class="text-sm text-slate-600 max-w-xs">Satu kursi dibuka setiap terkumpul komitmen Rp750.000 per bulan.</p>
+        </div>
+        <div class="mt-6 h-3 w-full rounded-full bg-warm-stone overflow-hidden" role="progressbar" aria-labelledby="seat-funded" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="seat-bar">
+          <div id="seat-bar-fill" class="h-full rounded-full bg-gradient-to-r from-gold-antique via-gold-metal to-gold-bright transition-all duration-1000" style="width:0%"></div>
+        </div>
+        <div id="seat-grid" class="mt-6 grid gap-1.5 sm:gap-2" aria-hidden="true"></div>
+        <div class="mt-6 grid sm:grid-cols-3 gap-3 text-sm">
+          <div class="rounded-2xl bg-warm-parch px-4 py-3"><span class="block text-slate-500 text-xs">Kursi masih menunggu orang tua asuh</span><strong id="seat-open" class="font-monoaccent text-lg text-navy-deep tabular-nums">30</strong></div>
+          <div class="rounded-2xl bg-warm-parch px-4 py-3"><span class="block text-slate-500 text-xs">Santri asuh yang sudah belajar</span><strong id="seat-students" class="font-monoaccent text-lg text-navy-deep tabular-nums">0</strong></div>
+          <div class="rounded-2xl bg-warm-parch px-4 py-3"><span class="block text-slate-500 text-xs">Kebutuhan 30 kursi per bulan</span><strong id="seat-need" class="font-monoaccent text-lg text-navy-deep tabular-nums">Rp22.500.000</strong></div>
+        </div>
+        <p id="seat-updated" class="mt-4 text-xs text-slate-500">Angka diperbarui oleh pengurus yayasan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LATAR BELAKANG ================= -->
+  <section id="program" class="relative py-20 sm:py-28 bg-warm-parch pattern-star-light overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div class="lg:col-span-6">
+          <div class="reveal">
+            <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-antique">Latar Belakang</p>
+            <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-navy-deep">Semangat belajar tidak boleh berhenti karena biaya</h2>
+            <p class="mt-6 text-slate-700 leading-relaxed">Akses ke pendidikan berasrama yang bermutu di pedesaan Culamega masih terbatas, dan lokasi pesantren belum dilalui angkutan umum. Banyak keluarga ingin anaknya mondok tetapi tidak sanggup membayar, walau pesantren sudah memakai subsidi silang dengan SPP mulai Rp100.000 per bulan untuk SMP dan Rp150.000 untuk SMA.</p>
+            <p class="mt-4 text-slate-700 leading-relaxed">Setelah angkatan pertama lulus, santri yang masih belajar tinggal 20 orang. Pesantren membutuhkan sumber dana yang tetap agar bisa kembali menerima santri dalam jumlah yang layak. Bintang Peradaban mempertemukan anak-anak berpotensi itu dengan dermawan yang mau menanggung biaya bulanannya.</p>
+          </div>
+          <div class="reveal mt-8 rounded-3xl border border-warm-stone bg-white p-6 sm:p-7 shadow-soft">
+            <h3 class="font-serifdisplay text-xl sm:text-2xl font-bold text-navy-deep">Bukti bahwa santri bisa berkembang</h3>
+            <ul class="mt-4 space-y-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+              <li class="flex gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rotate-45 bg-gold-metal"></span>Pesantren mengikuti program Beasiswa Santri BAZNAS sejak 2022.</li>
+              <li class="flex gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rotate-45 bg-gold-metal"></span>Santri meraih medali olimpiade tingkat nasional pada 2022 dan 2024, antara lain emas Biologi, Bahasa Inggris dan Geografi di OSAN 2022, emas Biologi di SSSC 2024, serta emas Bahasa Indonesia dan perak Matematika di KSN 2024.</li>
+              <li class="flex gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rotate-45 bg-gold-metal"></span>Pesantren meraih Juara Harapan 2 Santrivision 2026 dari Kementerian Agama RI lewat aplikasi Jurumiyah.</li>
+              <li class="flex gap-3"><span class="mt-1.5 h-2 w-2 shrink-0 rotate-45 bg-gold-metal"></span>Ada santriwati yang mencapai hafalan 24 juz.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <div class="reveal grid grid-cols-2 gap-3 sm:gap-4">
+            <figure class="col-span-2 relative rounded-3xl overflow-hidden shadow-lift border border-warm-stone">
+              <img src="%BASE_URL%bintang-peradaban/kbm.webp" alt="Santri putra belajar berkelompok di kelas" width="1280" height="961" loading="lazy" class="w-full h-56 sm:h-72 object-cover" />
+              <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-deep/80 to-transparent px-5 pt-10 pb-3.5 text-sm font-medium text-warm-white">Kegiatan belajar di kelas</figcaption>
+            </figure>
+            <figure class="relative rounded-3xl overflow-hidden shadow-soft border border-warm-stone">
+              <img src="%BASE_URL%bintang-peradaban/tahfiz.webp" alt="Halaqah Al-Qur'an santriwati di tangga sekolah" width="1280" height="853" loading="lazy" class="w-full h-40 sm:h-52 object-cover" />
+              <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-deep/80 to-transparent px-4 pt-8 pb-3 text-xs sm:text-sm font-medium text-warm-white">Halaqah Al-Qur'an</figcaption>
+            </figure>
+            <figure class="relative rounded-3xl overflow-hidden shadow-soft border border-warm-stone">
+              <img src="%BASE_URL%bintang-peradaban/shalat.webp" alt="Shalat berjamaah santri putra" width="1280" height="960" loading="lazy" class="w-full h-40 sm:h-52 object-cover" />
+              <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-deep/80 to-transparent px-4 pt-8 pb-3 text-xs sm:text-sm font-medium text-warm-white">Shalat berjamaah</figcaption>
+            </figure>
+          </div>
+          <div class="reveal mt-6 rounded-3xl bg-navy-deep text-warm-white p-6 sm:p-7 border border-gold-metal/25">
+            <p class="font-serifdisplay text-lg sm:text-xl leading-relaxed italic text-slate-200">Dengan orang tua asuh, pesantren dapat menerima anak berpotensi tanpa melihat kemampuan bayar keluarganya, dan santri yang sudah belajar tidak perlu berhenti di tengah jalan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAHAPAN PROGRAM ================= -->
+  <section id="tahapan" class="relative py-20 sm:py-28 bg-navy-royal pattern-star overflow-hidden text-white">
+    <div class="absolute top-0 right-0 w-[28rem] h-[28rem] rounded-full bg-gold-metal/5 blur-[120px] pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal max-w-3xl">
+        <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-bright">Tahapan Program</p>
+        <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-warm-white">Orang tua asuh dulu, santri kemudian</h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">Pesantren baru membuka seleksi santri asuh setelah komitmen orang tua asuh terkumpul, sehingga setiap santri yang diterima sudah pasti ada penanggungnya.</p>
+      </div>
+      <ol class="mt-12 grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+        <li class="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <span class="font-serifdisplay text-4xl font-bold text-gold-bright">01</span>
+          <h3 class="mt-3 font-serifdisplay text-xl font-bold">Penggalangan orang tua asuh</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Proposal disebar dari pintu ke pintu dan lewat halaman ini. Donasi yang sudah masuk dicatat sebagai dana Bintang Peradaban dan belum dipakai.</p>
+        </li>
+        <li class="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <span class="font-serifdisplay text-4xl font-bold text-gold-bright">02</span>
+          <h3 class="mt-3 font-serifdisplay text-xl font-bold">Pembukaan kursi</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Setiap terkumpul komitmen Rp750.000 per bulan, satu kursi santri asuh dibuka dan diumumkan di halaman ini.</p>
+        </li>
+        <li class="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <span class="font-serifdisplay text-4xl font-bold text-gold-bright">03</span>
+          <h3 class="mt-3 font-serifdisplay text-xl font-bold">Seleksi santri</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Berjalan bersama Penerimaan Santri Baru 2027/2028, sesuai kriteria dan alur seleksi di bawah.</p>
+        </li>
+        <li class="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <span class="font-serifdisplay text-4xl font-bold text-gold-bright">04</span>
+          <h3 class="mt-3 font-serifdisplay text-xl font-bold">Perkenalan santri asuh</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Setiap donatur menerima profil singkat santri asuhnya, dengan izin orang tua. Donasi bulanan mulai berjalan saat santri masuk asrama.</p>
+        </li>
+        <li class="reveal rounded-3xl border border-white/10 bg-white/[0.04] p-6">
+          <span class="font-serifdisplay text-4xl font-bold text-gold-bright">05</span>
+          <h3 class="mt-3 font-serifdisplay text-xl font-bold">Bila belum 30 kursi</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">Jumlah santri asuh mengikuti jumlah kursi yang terdanai. Sisa dana dilaporkan sebagai dana bersama untuk kursi berikutnya.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= KRITERIA & SELEKSI ================= -->
+  <section id="seleksi" class="relative py-20 sm:py-28 bg-warm-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal max-w-3xl">
+        <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-antique">Kriteria Penerima & Alur Seleksi</p>
+        <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-navy-deep">Kurang mampu, dan punya semangat yang kuat</h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Penerima dipilih karena dua hal sekaligus: keluarganya benar-benar kurang mampu, dan anaknya punya semangat serta potensi yang kuat.</p>
+      </div>
+      <div class="mt-12 grid lg:grid-cols-12 gap-6">
+        <div class="reveal lg:col-span-5 rounded-3xl border border-warm-stone bg-white p-6 sm:p-8 shadow-soft">
+          <h3 class="font-serifdisplay text-2xl font-bold text-navy-deep">Kriteria penerima</h3>
+          <ul class="mt-5 space-y-3.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+            <li class="flex gap-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-agro-leaf/10 text-agro-leaf text-xs font-bold">✓</span>Calon santri baru Tahun Pelajaran 2027/2028 jenjang SMP atau SMA Pesantren Peradaban.</li>
+            <li class="flex gap-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-agro-leaf/10 text-agro-leaf text-xs font-bold">✓</span>Berasal dari keluarga kurang mampu, dibuktikan dengan surat keterangan tidak mampu dari desa dan, bila ada, KIP, PKH atau KKS.</li>
+            <li class="flex gap-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-agro-leaf/10 text-agro-leaf text-xs font-bold">✓</span>Punya keinginan kuat untuk mondok dan belajar, dinilai dari wawancara anak dan orang tua.</li>
+            <li class="flex gap-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-agro-leaf/10 text-agro-leaf text-xs font-bold">✓</span>Punya rekam jejak akademik yang baik, atau prestasi lain seperti tahfidz, lomba, organisasi atau keterampilan.</li>
+            <li class="flex gap-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-agro-leaf/10 text-agro-leaf text-xs font-bold">✓</span>Menunjukkan potensi akademik yang baik dari hasil tes potensi.</li>
+            <li class="flex gap-3"><span class="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-agro-leaf/10 text-agro-leaf text-xs font-bold">✓</span>Orang tua atau wali menyetujui aturan program, termasuk laporan perkembangan dan izin pemakaian data.</li>
+          </ul>
+          <div class="mt-7">
+            <h4 class="font-semibold text-navy-deep text-sm uppercase tracking-wider">Bobot penilaian</h4>
+            <dl class="mt-3 space-y-2.5 text-sm">
+              <div><div class="flex justify-between gap-3"><dt class="text-slate-700">Kondisi ekonomi keluarga</dt><dd class="font-monoaccent font-bold text-navy-deep">35%</dd></div><div class="mt-1 h-1.5 rounded-full bg-warm-stone"><div class="h-full rounded-full bg-gold-metal" style="width:35%"></div></div></div>
+              <div><div class="flex justify-between gap-3"><dt class="text-slate-700">Prestasi dan rekam jejak akademik</dt><dd class="font-monoaccent font-bold text-navy-deep">25%</dd></div><div class="mt-1 h-1.5 rounded-full bg-warm-stone"><div class="h-full rounded-full bg-gold-metal" style="width:25%"></div></div></div>
+              <div><div class="flex justify-between gap-3"><dt class="text-slate-700">Tes potensi akademik dan BTQ</dt><dd class="font-monoaccent font-bold text-navy-deep">25%</dd></div><div class="mt-1 h-1.5 rounded-full bg-warm-stone"><div class="h-full rounded-full bg-gold-metal" style="width:25%"></div></div></div>
+              <div><div class="flex justify-between gap-3"><dt class="text-slate-700">Motivasi dan komitmen</dt><dd class="font-monoaccent font-bold text-navy-deep">15%</dd></div><div class="mt-1 h-1.5 rounded-full bg-warm-stone"><div class="h-full rounded-full bg-gold-metal" style="width:15%"></div></div></div>
+            </dl>
+            <p class="mt-4 text-xs text-slate-500 leading-relaxed">Anggota tim seleksi tidak menilai calon yang masih kerabatnya. Beasiswa dievaluasi setiap semester dari kehadiran, adab, nilai dan hafalan; santri yang menurun mendapat pembinaan lebih dulu.</p>
+          </div>
+        </div>
+        <div class="reveal lg:col-span-7 rounded-3xl border border-warm-stone bg-warm-parch p-6 sm:p-8">
+          <h3 class="font-serifdisplay text-2xl font-bold text-navy-deep">Alur seleksi</h3>
+          <ol class="mt-5 relative border-l-2 border-gold-metal/40 ml-3 space-y-5">
+            <li class="pl-7 relative"><span class="absolute -left-[15px] top-0 grid h-7 w-7 place-items-center rounded-full bg-navy-deep text-gold-bright font-monoaccent text-xs font-bold">1</span><h4 class="font-semibold text-navy-deep">Pendaftaran</h4><p class="text-sm text-slate-600 leading-relaxed">Lewat portal PSB atau sekretariat, dengan memilih jalur Bintang Peradaban. Jalur ini dibuka sesuai jumlah kursi yang sudah terdanai.</p></li>
+            <li class="pl-7 relative"><span class="absolute -left-[15px] top-0 grid h-7 w-7 place-items-center rounded-full bg-navy-deep text-gold-bright font-monoaccent text-xs font-bold">2</span><h4 class="font-semibold text-navy-deep">Berkas</h4><p class="text-sm text-slate-600 leading-relaxed">Rapor, sertifikat prestasi, surat keterangan tidak mampu, kartu bantuan sosial bila ada, KK dan surat penghasilan orang tua.</p></li>
+            <li class="pl-7 relative"><span class="absolute -left-[15px] top-0 grid h-7 w-7 place-items-center rounded-full bg-navy-deep text-gold-bright font-monoaccent text-xs font-bold">3</span><h4 class="font-semibold text-navy-deep">Tes potensi</h4><p class="text-sm text-slate-600 leading-relaxed">Tes akademik dasar dan Baca Tulis Al-Qur'an, sesuai tes PSB yang sudah berjalan.</p></li>
+            <li class="pl-7 relative"><span class="absolute -left-[15px] top-0 grid h-7 w-7 place-items-center rounded-full bg-navy-deep text-gold-bright font-monoaccent text-xs font-bold">4</span><h4 class="font-semibold text-navy-deep">Wawancara</h4><p class="text-sm text-slate-600 leading-relaxed">Calon santri dan orang tua, tentang motivasi dan komitmen.</p></li>
+            <li class="pl-7 relative"><span class="absolute -left-[15px] top-0 grid h-7 w-7 place-items-center rounded-full bg-navy-deep text-gold-bright font-monoaccent text-xs font-bold">5</span><h4 class="font-semibold text-navy-deep">Kunjungan rumah</h4><p class="text-sm text-slate-600 leading-relaxed">Tim memverifikasi kondisi ekonomi keluarga dan mencatatnya dalam berita acara.</p></li>
+            <li class="pl-7 relative"><span class="absolute -left-[15px] top-0 grid h-7 w-7 place-items-center rounded-full bg-navy-deep text-gold-bright font-monoaccent text-xs font-bold">6</span><h4 class="font-semibold text-navy-deep">Sidang penetapan</h4><p class="text-sm text-slate-600 leading-relaxed">Tim seleksi memutuskan penerima berdasarkan nilai dan jumlah kursi.</p></li>
+            <li class="pl-7 relative"><span class="absolute -left-[15px] top-0 grid h-7 w-7 place-items-center rounded-full bg-navy-deep text-gold-bright font-monoaccent text-xs font-bold">7</span><h4 class="font-semibold text-navy-deep">Pengumuman dan akad</h4><p class="text-sm text-slate-600 leading-relaxed">Penerima dan orang tua menandatangani surat perjanjian beasiswa.</p></li>
+          </ol>
+        </div>
+      </div>
+      <div class="reveal mt-6 rounded-3xl border border-dashed border-gold-antique/50 bg-white p-6 sm:p-8 flex flex-col sm:flex-row gap-5 sm:items-center">
+        <div class="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-gold-metal/15 text-gold-antique">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0A17.9 17.9 0 0112 21.75c-2.68 0-5.22-.58-7.5-1.65z"/></svg>
+        </div>
+        <div>
+          <h3 class="font-serifdisplay text-xl sm:text-2xl font-bold text-navy-deep">Profil santri asuh</h3>
+          <p class="mt-1 text-sm sm:text-[15px] text-slate-600 leading-relaxed">Santri asuh belum ditetapkan, karena seleksi baru dibuka setelah kursi terdanai. Profil singkat setiap santri asuh dikirim kepada orang tua asuhnya setelah seleksi, dengan izin orang tua santri. Data santri tidak ditampilkan untuk umum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SKEMA DONASI ================= -->
+  <section id="skema" class="relative py-20 sm:py-28 bg-warm-parch pattern-star-light overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal max-w-3xl">
+        <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-antique">Skema Donasi</p>
+        <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-navy-deep">Tiga cara menjadi orang tua asuh</h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Rp750.000 per bulan menanggung satu santri, tetapi donasi berapa pun diterima dan masuk ke dana bersama orang tua asuh.</p>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-5">
+        <article class="reveal relative rounded-3xl bg-navy-deep text-white p-7 border border-gold-metal/40 shadow-lift">
+          <span class="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-gold-metal to-gold-bright px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-navy-deep">Satu santri</span>
+          <h3 class="font-serifdisplay text-2xl font-bold">Orang tua asuh penuh</h3>
+          <p class="mt-3 font-monoaccent text-2xl font-bold text-gold-bright">Rp750.000<span class="text-sm font-medium text-slate-300"> /bulan</span></p>
+          <p class="mt-4 text-sm text-slate-300 leading-relaxed">Satu santri asuh tetap, profil singkat santri, dan laporan perkembangan setiap semester.</p>
+        </article>
+        <article class="reveal rounded-3xl bg-white p-7 border border-warm-stone shadow-soft">
+          <h3 class="font-serifdisplay text-2xl font-bold text-navy-deep">Orang tua asuh bersama</h3>
+          <p class="mt-3 font-monoaccent text-lg font-bold text-gold-antique">Patungan sampai Rp750.000/bulan</p>
+          <p class="mt-4 text-sm text-slate-600 leading-relaxed">Beberapa donatur menanggung satu santri asuh bersama, dan setiap donatur menerima laporan yang sama.</p>
+        </article>
+        <article class="reveal rounded-3xl bg-white p-7 border border-warm-stone shadow-soft">
+          <h3 class="font-serifdisplay text-2xl font-bold text-navy-deep">Donasi bebas</h3>
+          <p class="mt-3 font-monoaccent text-lg font-bold text-gold-antique">Berapa pun, sekali atau rutin</p>
+          <p class="mt-4 text-sm text-slate-600 leading-relaxed">Masuk dana bersama untuk semua santri asuh, dengan laporan dana bersama.</p>
+        </article>
+      </div>
+      <div class="reveal mt-8 grid md:grid-cols-2 gap-4 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+        <div class="rounded-2xl bg-white/70 border border-warm-stone p-5"><strong class="text-navy-deep">Kapan donasi mulai.</strong> Anda boleh langsung berdonasi, atau mencatat komitmen dulu lalu mulai berdonasi saat santri asuh masuk pesantren. Donasi yang masuk sebelum santri ditetapkan dicatat sebagai dana Bintang Peradaban.</div>
+        <div class="rounded-2xl bg-white/70 border border-warm-stone p-5"><strong class="text-navy-deep">Bila donatur berhenti.</strong> Santri asuh tetap belajar. Biayanya ditanggung dana bersama sampai ada orang tua asuh pengganti. Komitmen tidak mengikat secara hukum dan dapat dihentikan dengan memberi tahu pengurus.</div>
+        <div class="rounded-2xl bg-white/70 border border-warm-stone p-5"><strong class="text-navy-deep">Bila dana berlebih.</strong> Kelebihan donasi untuk satu santri dimasukkan ke dana bersama, dan Anda diberi tahu di laporan.</div>
+        <div class="rounded-2xl bg-white/70 border border-warm-stone p-5"><strong class="text-navy-deep">Cara bayar.</strong> Bulanan, per semester atau per tahun, lewat transfer ke rekening resmi pesantren atau tunai melalui relawan resmi yang memberikan kuitansi bernomor.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROFIL PESANTREN ================= -->
+  <section id="pesantren" class="relative py-20 sm:py-28 bg-warm-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        <div class="lg:col-span-5">
+          <div class="reveal">
+            <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-antique">Profil Pesantren</p>
+            <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-navy-deep">Pesantren Peradaban, Desa Cintabodas</h2>
+            <p class="mt-6 text-slate-700 leading-relaxed">Pesantren berasrama yang memadukan kurikulum nasional, kepesantrenan dan tahfidz Al-Qur'an, di bawah Yayasan Pesantren Peradaban Assalam. Diresmikan pada 2020 dan mulai beroperasi pada 2021, dengan izin operasional Kementerian Agama RI sejak 11 Februari 2022.</p>
+          </div>
+          <div class="reveal mt-7 grid grid-cols-2 gap-3">
+            <figure class="relative rounded-2xl overflow-hidden border border-warm-stone shadow-soft">
+              <img src="%BASE_URL%bintang-peradaban/gedung.webp" alt="Gedung sekolah Pesantren Peradaban" width="1280" height="960" loading="lazy" class="w-full h-36 sm:h-44 object-cover" />
+            </figure>
+            <figure class="relative rounded-2xl overflow-hidden border border-warm-stone shadow-soft">
+              <img src="%BASE_URL%bintang-peradaban/asrama.webp" alt="Gedung asrama dan lapangan Pesantren Peradaban" width="1280" height="960" loading="lazy" class="w-full h-36 sm:h-44 object-cover" />
+            </figure>
+            <figure class="col-span-2 relative rounded-2xl overflow-hidden border border-warm-stone shadow-soft">
+              <img src="%BASE_URL%bintang-peradaban/lab-komputer.webp" alt="Santri praktik di laboratorium komputer" width="1152" height="864" loading="lazy" class="w-full h-44 sm:h-52 object-cover" />
+              <figcaption class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-navy-deep/80 to-transparent px-4 pt-8 pb-3 text-xs sm:text-sm font-medium text-warm-white">Praktik di laboratorium komputer</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="lg:col-span-7 space-y-6">
+          <div class="reveal rounded-3xl border border-warm-stone bg-white shadow-soft overflow-hidden">
+            <h3 class="px-6 sm:px-8 pt-6 font-serifdisplay text-2xl font-bold text-navy-deep">Data lembaga</h3>
+            <dl class="mt-3 divide-y divide-warm-stone text-sm">
+              <div class="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-4 px-6 sm:px-8 py-3"><dt class="text-slate-500">Badan hukum</dt><dd class="text-navy-deep font-medium">Yayasan Pesantren Peradaban Assalam</dd></div>
+              <div class="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-4 px-6 sm:px-8 py-3"><dt class="text-slate-500">Nomor Statistik Pesantren</dt><dd class="text-navy-deep font-medium font-monoaccent">510032061397</dd></div>
+              <div class="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-4 px-6 sm:px-8 py-3"><dt class="text-slate-500">Jenjang</dt><dd class="text-navy-deep font-medium">SMP dan SMA berasrama</dd></div>
+              <div class="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-4 px-6 sm:px-8 py-3"><dt class="text-slate-500">Santri saat ini</dt><dd class="text-navy-deep font-medium">20 santri</dd></div>
+              <div class="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-4 px-6 sm:px-8 py-3"><dt class="text-slate-500">Ustadz dan ustadzah</dt><dd class="text-navy-deep font-medium">14 orang</dd></div>
+              <div class="grid sm:grid-cols-[13rem_1fr] gap-1 sm:gap-4 px-6 sm:px-8 py-3"><dt class="text-slate-500">Alamat</dt><dd class="text-navy-deep font-medium">Kp. Mekarwangi RT 004 RW 002, Desa Cintabodas, Kecamatan Culamega, Kabupaten Tasikmalaya, Jawa Barat 46188</dd></div>
+            </dl>
+          </div>
+          <div class="reveal rounded-3xl border border-gold-metal/30 bg-navy-deep text-white p-6 sm:p-8">
+            <h3 class="font-serifdisplay text-2xl font-bold">Pengelola program</h3>
+            <ul class="mt-5 grid sm:grid-cols-2 gap-3 text-sm">
+              <li class="rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3"><span class="block text-xs text-slate-400">Pimpinan Pesantren Peradaban</span><strong class="text-warm-white">Prof. Ir. Agus Priyono, Ph.D.</strong></li>
+              <li class="rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3"><span class="block text-xs text-slate-400">Penanggung jawab Bintang Peradaban</span><strong class="text-warm-white">Ust. Drs. Odin</strong></li>
+              <li class="rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3"><span class="block text-xs text-slate-400">Bendahara yayasan dan program</span><strong class="text-warm-white">Shofia Mujahidah, M.Si</strong></li>
+              <li class="rounded-2xl bg-white/[0.05] border border-white/10 px-4 py-3"><span class="block text-xs text-slate-400">Sekretaris yayasan dan program</span><strong class="text-warm-white">Muhamad Ruslanudin, S.Pd., Gr.</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KOMITMEN ================= -->
+  <section id="komitmen" class="relative py-20 sm:py-28 bg-[#0A1128] pattern-star overflow-hidden text-white">
+    <div class="absolute -top-24 left-1/4 w-[30rem] h-[30rem] rounded-full bg-gold-metal/5 blur-[130px] pointer-events-none"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal max-w-3xl">
+        <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-bright">Jadi Orang Tua Asuh</p>
+        <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-warm-white">Catat komitmen Anda</h2>
+        <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">Isi formulir ini. Pengurus akan menghubungi Anda untuk mengonfirmasi komitmen, cara pembayaran dan jadwal laporan.</p>
+      </div>
+      <div class="mt-10 grid lg:grid-cols-12 gap-6">
+        <div class="reveal order-2 lg:order-1 lg:col-span-5 space-y-5">
+          <div class="rounded-3xl border border-gold-metal/25 bg-gradient-to-br from-navy-royal to-[#0A1128] p-6 sm:p-8">
+            <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Cara Berdonasi</p>
+            <ol class="mt-4 space-y-4 text-sm leading-relaxed text-slate-200">
+              <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-metal/20 text-gold-bright font-monoaccent text-xs font-bold">1</span><span><strong class="text-warm-white">Isi formulir komitmen</strong> di halaman ini, atau lembar komitmen cetak yang dibawa relawan.</span></li>
+              <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-metal/20 text-gold-bright font-monoaccent text-xs font-bold">2</span><span><strong class="text-warm-white">Salurkan donasi</strong> lewat transfer ke rekening resmi di bawah, atau tunai melalui relawan resmi.</span></li>
+              <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-metal/20 text-gold-bright font-monoaccent text-xs font-bold">3</span><span><strong class="text-warm-white">Konfirmasi</strong> dengan mengirim bukti transfer ke WhatsApp pengurus.</span></li>
+              <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-metal/20 text-gold-bright font-monoaccent text-xs font-bold">4</span><span><strong class="text-warm-white">Terima tanda terima dan laporan</strong> dari bendahara sesuai jadwal.</span></li>
+            </ol>
+            <div id="rekening-box" class="mt-6 rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Rekening Resmi</p>
+              <div class="mt-2 text-slate-300 text-xs font-semibold uppercase tracking-wider" id="rekening-bank">Bank Syariah Indonesia (BSI)</div>
+              <div class="mt-2 flex items-center justify-between gap-3">
+                <span class="font-monoaccent text-xl sm:text-2xl font-bold text-warm-white tracking-wider tabular-nums" id="rekening-nomor">7218572957</span>
+                <button type="button" id="rekening-copy" data-testid="rekening-copy" class="inline-flex items-center rounded-full border border-gold-metal/40 px-3.5 py-1.5 text-xs font-bold text-gold-bright hover:bg-gold-metal/15 transition-colors active:scale-95">Salin</button>
+              </div>
+              <p class="mt-2 text-xs text-slate-400">a.n. <span class="text-slate-200 font-semibold" id="rekening-an">Pesantren Peradaban Assalam</span></p>
+              <p class="mt-3 text-xs text-slate-400 leading-relaxed">Tulis berita transfer "Bintang Peradaban" agar donasi Anda dicatat untuk program ini.</p>
+            </div>
+          </div>
+          <div class="rounded-3xl border border-emerald-500/30 bg-emerald-900/20 p-6">
+            <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-emerald-300 font-bold">Pengaman untuk Donatur</p>
+            <p class="mt-2 text-sm text-slate-200 leading-relaxed">Pesantren tidak pernah meminta donasi ke rekening pribadi. Relawan resmi bekerja berpasangan, membawa surat tugas, proposal, lembar komitmen rangkap dua dan buku kuitansi bernomor. Bila ragu, hubungi <a class="wa-link font-semibold text-gold-bright underline underline-offset-2" href="https://wa.me/6285210738001" target="_blank" rel="noopener">WhatsApp resmi yayasan</a> untuk mengecek nama relawan dan nomor surat tugasnya.</p>
+          </div>
+        </div>
+
+        <div class="reveal order-1 lg:order-2 lg:col-span-7">
+          <form id="komitmen-form" novalidate class="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8" aria-describedby="komitmen-privasi">
+            <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Formulir Komitmen Orang Tua Asuh</p>
+
+            <fieldset class="mt-5">
+              <legend class="text-xs font-bold uppercase tracking-wider text-slate-300">1 • Pilihan program</legend>
+              <div class="mt-3 grid sm:grid-cols-3 gap-2.5">
+                <label class="choice cursor-pointer"><input type="radio" name="skema" value="penuh" class="sr-only" checked /><span class="block h-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-slate-300 transition-all hover:border-gold-metal/40"><span class="block text-sm font-bold">Penuh</span><span class="block text-xs opacity-80 mt-0.5">Rp750.000/bulan, satu santri</span></span></label>
+                <label class="choice cursor-pointer"><input type="radio" name="skema" value="bersama" class="sr-only" /><span class="block h-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-slate-300 transition-all hover:border-gold-metal/40"><span class="block text-sm font-bold">Bersama</span><span class="block text-xs opacity-80 mt-0.5">Patungan per bulan</span></span></label>
+                <label class="choice cursor-pointer"><input type="radio" name="skema" value="bebas" class="sr-only" /><span class="block h-full rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-slate-300 transition-all hover:border-gold-metal/40"><span class="block text-sm font-bold">Donasi bebas</span><span class="block text-xs opacity-80 mt-0.5">Berapa pun, ke dana bersama</span></span></label>
+              </div>
+            </fieldset>
+
+            <div class="mt-6 grid sm:grid-cols-2 gap-4">
+              <label class="block">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">2 • Cara bayar</span>
+                <select name="frekuensi" class="field mt-2" data-testid="komitmen-frekuensi">
+                  <option value="bulanan">Setiap bulan</option>
+                  <option value="semester">Per semester</option>
+                  <option value="tahunan">Per tahun</option>
+                  <option value="sekali">Sekali saja</option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Lama komitmen</span>
+                <select name="lama" class="field mt-2" data-testid="komitmen-lama">
+                  <option value="sampai_lulus">Sampai santri lulus</option>
+                  <option value="24">24 bulan</option>
+                  <option value="12" selected>12 bulan</option>
+                  <option value="6">6 bulan</option>
+                  <option value="sekali">Sekali saja</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="mt-5 block">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-300" id="nominal-label">3 • Nominal per bulan</span>
+              <span class="mt-2 flex items-center gap-2">
+                <span class="text-slate-300 font-monoaccent text-sm">Rp</span>
+                <input name="nominal" type="text" inputmode="numeric" autocomplete="off" class="field font-monoaccent" value="750.000" data-testid="komitmen-nominal" aria-describedby="nominal-hint" />
+              </span>
+              <span id="nominal-hint" class="mt-1.5 block text-xs text-slate-400">Nominal satu santri penuh adalah Rp750.000 per bulan.</span>
+            </label>
+            <div id="nominal-presets" class="mt-2.5 hidden flex-wrap gap-2"></div>
+
+            <p class="mt-6 text-xs font-bold uppercase tracking-wider text-slate-300">4 • Data Anda</p>
+            <div class="mt-3 grid sm:grid-cols-2 gap-3">
+              <label class="block"><span class="sr-only">Nama lengkap</span><input name="nama" type="text" maxlength="100" autocomplete="name" required placeholder="Nama lengkap" class="field" data-testid="komitmen-nama" /></label>
+              <label class="block"><span class="sr-only">Nomor WhatsApp atau email</span><input name="kontak" type="text" maxlength="100" autocomplete="tel" required placeholder="Nomor WhatsApp atau email" class="field" data-testid="komitmen-kontak" /></label>
+              <label class="block sm:col-span-2"><span class="sr-only">Kota atau desa domisili</span><input name="domisili" type="text" maxlength="100" autocomplete="address-level2" placeholder="Kota atau desa domisili (boleh dikosongkan)" class="field" /></label>
+              <label class="block sm:col-span-2"><span class="sr-only">Catatan</span><textarea name="catatan" maxlength="500" rows="3" placeholder="Catatan untuk pengurus (boleh dikosongkan)" class="field resize-y"></textarea></label>
+            </div>
+            <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+            <label class="mt-4 flex items-start gap-3 text-sm text-slate-300 cursor-pointer">
+              <input name="tampilkan_nama" type="checkbox" class="mt-1 h-4 w-4 rounded border-white/30 bg-transparent accent-[#C5A059]" />
+              <span>Nama saya boleh dicantumkan dalam daftar donatur. Bila tidak dicentang, nama Anda ditulis "Hamba Allah".</span>
+            </label>
+
+            <button type="submit" id="komitmen-submit" data-testid="komitmen-submit" class="mt-6 flex items-center justify-center gap-2.5 w-full rounded-2xl bg-gradient-to-r from-gold-metal via-gold-bright to-gold-metal bg-[length:200%_auto] hover:bg-right px-6 py-4 font-bold text-navy-deep text-sm sm:text-base shadow-goldglow transition-all duration-500 active:scale-[0.99] disabled:opacity-60">Kirim komitmen</button>
+            <p id="komitmen-error" class="mt-3 min-h-[1.25rem] text-center text-sm text-rose-300" role="alert"></p>
+            <p id="komitmen-privasi" class="text-center text-xs leading-relaxed text-slate-400">Data Anda hanya dipakai pengurus untuk menghubungi Anda dan menyusun laporan, dan tidak dibagikan ke pihak lain. Komitmen tidak mengikat secara hukum.</p>
+          </form>
+
+          <div id="komitmen-success" class="hidden rounded-3xl border border-gold-metal/40 bg-gold-metal/[0.08] p-6 sm:p-10 text-center" tabindex="-1">
+            <svg class="mx-auto w-12 h-12 text-gold-bright" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>
+            <h3 class="mt-4 font-serifdisplay text-3xl font-bold text-warm-white">Jazakumullahu khairan</h3>
+            <p class="mt-3 text-slate-200 leading-relaxed max-w-md mx-auto">Komitmen Anda sudah tercatat. Pengurus akan menghubungi Anda untuk langkah berikutnya. Anda juga bisa langsung mengabari pengurus lewat WhatsApp.</p>
+            <a id="komitmen-wa" href="https://wa.me/6285210738001" target="_blank" rel="noopener" class="mt-6 inline-flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 px-6 py-3.5 font-bold text-sm text-white transition-all">Kabari pengurus via WhatsApp</a>
+            <button type="button" id="komitmen-again" class="mt-4 block mx-auto text-sm font-semibold text-gold-bright underline underline-offset-4">Isi komitmen lain</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LAPORAN ================= -->
+  <section id="laporan" class="relative py-20 sm:py-28 bg-warm-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal flex flex-wrap items-end justify-between gap-6">
+        <div class="max-w-3xl">
+          <p class="font-monoaccent text-[11px] font-semibold uppercase tracking-[0.28em] mb-4 text-gold-antique">Laporan & Transparansi</p>
+          <h2 class="font-serifdisplay text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight leading-[1.12] text-navy-deep">Setiap rupiah dilaporkan kembali</h2>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">Donasi Bintang Peradaban dicatat terpisah dari dana operasional dan wakaf pembangunan. Laporan berkala dimuat di sini tanpa membuka data pribadi donatur atau santri.</p>
+        </div>
+        <a id="proposal-link" href="#" aria-disabled="true" class="pointer-events-none inline-flex items-center gap-2.5 rounded-full border border-warm-stone bg-white px-6 py-3.5 text-sm font-bold text-slate-400 shadow-soft">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+          <span id="proposal-link-text">Proposal PDF segera tersedia</span>
+        </a>
+      </div>
+
+      <div class="reveal mt-10 grid md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+        <div class="rounded-2xl border border-warm-stone bg-white p-5 shadow-soft"><strong class="block font-serifdisplay text-lg text-navy-deep">Tanda terima</strong><span class="text-slate-600">Setiap donasi masuk, dengan nominal, tanggal dan santri asuh atau dana bersama.</span></div>
+        <div class="rounded-2xl border border-warm-stone bg-white p-5 shadow-soft"><strong class="block font-serifdisplay text-lg text-navy-deep">Kabar santri</strong><span class="text-slate-600">Foto kegiatan dan cerita singkat, dengan izin orang tua santri.</span></div>
+        <div class="rounded-2xl border border-warm-stone bg-white p-5 shadow-soft"><strong class="block font-serifdisplay text-lg text-navy-deep">Rapor perkembangan</strong><span class="text-slate-600">Nilai, hafalan, kehadiran dan catatan musyrif, setiap akhir semester.</span></div>
+        <div class="rounded-2xl border border-warm-stone bg-white p-5 shadow-soft"><strong class="block font-serifdisplay text-lg text-navy-deep">Laporan keuangan</strong><span class="text-slate-600">Dana masuk, dana terpakai dan saldo dana bersama, setiap semester.</span></div>
+      </div>
+
+      <div id="laporan-list" class="mt-8 space-y-4" aria-live="polite">
+        <div id="laporan-empty" class="rounded-3xl border border-dashed border-gold-antique/50 bg-warm-parch p-6 sm:p-8 text-center">
+          <p class="font-serifdisplay text-xl font-bold text-navy-deep">Belum ada laporan</p>
+          <p class="mt-1 text-sm text-slate-600">Laporan pertama dimuat di sini setelah program berjalan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PENUTUP ================= -->
+  <section class="relative py-20 sm:py-28 bg-navy-deep overflow-hidden">
+    <img src="%BASE_URL%bintang-peradaban/gedung.webp" alt="" aria-hidden="true" loading="lazy" class="absolute inset-0 w-full h-full object-cover opacity-15" />
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-deep via-navy-deep/80 to-navy-deep"></div>
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="reveal font-serifdisplay italic text-xl sm:text-3xl leading-relaxed text-slate-100">“Apabila manusia meninggal dunia, terputuslah amalnya kecuali tiga perkara: sedekah jariyah, ilmu yang bermanfaat, atau anak saleh yang mendoakannya.”</p>
+      <span class="reveal inline-block mt-6 rounded-full border border-gold-metal/40 bg-gold-metal/10 px-5 py-1.5 font-monoaccent text-xs font-semibold text-gold-bright tracking-wider">HR. Muslim</span>
+      <p class="reveal mt-8 text-slate-300 leading-relaxed max-w-2xl mx-auto">Satu orang tua asuh dapat mengubah jalan hidup satu anak, dan lewat anak itu, keluarga serta desanya. Menanggung pendidikan seorang santri adalah sedekah jariyah yang ikut menyebarkan ilmu yang bermanfaat.</p>
+      <div class="reveal mt-9 flex flex-wrap justify-center gap-3.5">
+        <a href="#komitmen" class="inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-gradient-to-r from-gold-metal via-gold-bright to-gold-metal bg-[length:200%_auto] hover:bg-right text-navy-deep font-bold text-sm sm:text-base shadow-goldglow transition-all duration-500 active:scale-[0.98]">Jadi Orang Tua Asuh</a>
+        <a href="https://wa.me/6285210738001" target="_blank" rel="noopener" class="wa-link inline-flex items-center gap-2.5 px-7 py-4 rounded-full border border-gold-metal/50 text-gold-bright font-semibold text-sm sm:text-base hover:bg-gold-metal/10 transition-all">Tanya pengurus via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="relative bg-abyss text-slate-300 border-t border-gold-metal/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <div class="md:col-span-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <img src="%BASE_URL%logo-yayasan.jpg" alt="Logo Yayasan Pesantren Peradaban Assalam" class="h-11 w-11 rounded-xl border border-gold-metal/50 bg-white p-1 object-contain" />
+            <div class="leading-tight">
+              <span class="block text-[10px] font-bold uppercase tracking-[0.22em] text-gold-bright">Bintang Peradaban</span>
+              <span class="font-serifdisplay text-lg font-bold text-warm-white">Program Orang Tua Asuh Santri</span>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-md">Program Yayasan Pesantren Peradaban Assalam untuk santri Pesantren Peradaban, Desa Cintabodas, Kecamatan Culamega, Kabupaten Tasikmalaya.</p>
+          <a href="%BASE_URL%" class="inline-block text-sm font-semibold text-gold-bright hover:underline">&larr; Kembali ke situs yayasan</a>
+        </div>
+        <div class="md:col-span-6 space-y-3 text-sm">
+          <h2 class="font-serifdisplay text-base font-bold text-warm-white">Kontak pengurus</h2>
+          <p><a href="https://wa.me/6285210738001" target="_blank" rel="noopener" class="wa-link text-warm-white font-semibold hover:text-gold-bright transition-colors">WhatsApp: <span class="wa-number">0852-1073-8001</span></a></p>
+          <p><a href="mailto:ypperadabanassalam@gmail.com" class="text-warm-white font-semibold hover:text-gold-bright transition-colors break-all">ypperadabanassalam@gmail.com</a></p>
+          <p class="text-slate-400">NSP Kemenag: <strong class="text-warm-white font-monoaccent">510032061397</strong></p>
+        </div>
+      </div>
+      <p class="pt-6 text-xs text-slate-500">© 2026 Yayasan Pesantren Peradaban Assalam.</p>
+    </div>
+  </footer>
+
+  <script src="%BASE_URL%vendor/supabase-js-2.120.1.js"></script>
+  <script src="%BASE_URL%supabase-config.js"></script>
+  <script>
+    const SEAT_PRICE = 750000;
+    let WA = "6285210738001";
+    const supabaseConfigured =
+      typeof window.SUPABASE_URL === "string" &&
+      typeof window.SUPABASE_ANON_KEY === "string" &&
+      !window.SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
+      !window.SUPABASE_ANON_KEY.includes("YOUR_SUPABASE") &&
+      typeof window.supabase?.createClient === "function";
+    const supabaseClient = supabaseConfigured
+      ? window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY)
+      : null;
+    const fmtRp = (n) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(n || 0).replace(/\s/g, "");
+    const fmtNum = (n) => (n || 0).toLocaleString("id-ID");
+
+    // ---------- Progres kursi ----------
+    function renderSeats(funded, target, students) {
+      target = Math.max(1, Math.round(target || 30));
+      funded = Math.max(0, Math.min(Math.round(funded || 0), target));
+      students = Math.max(0, Math.round(students || 0));
+      document.getElementById("seat-funded").textContent = fmtNum(funded);
+      document.getElementById("seat-target").textContent = fmtNum(target);
+      document.getElementById("seat-open").textContent = fmtNum(target - funded);
+      document.getElementById("seat-students").textContent = fmtNum(students);
+      document.getElementById("seat-need").textContent = fmtRp(target * SEAT_PRICE);
+      document.getElementById("seat-need").previousElementSibling.textContent = `Kebutuhan ${fmtNum(target)} kursi per bulan`;
+      document.querySelectorAll("[data-target-text]").forEach((el) => { el.textContent = `${fmtNum(target)} kursi`; });
+      const bar = document.getElementById("seat-bar");
+      bar.setAttribute("aria-valuemax", String(target));
+      bar.setAttribute("aria-valuenow", String(funded));
+      bar.setAttribute("aria-valuetext", `${funded} dari ${target} kursi sudah ditanggung`);
+      document.getElementById("seat-bar-fill").style.width = `${(funded / target) * 100}%`;
+      const grid = document.getElementById("seat-grid");
+      const shown = Math.min(target, 100);
+      grid.style.setProperty("--c", shown > 50 ? "20" : "10");
+      grid.style.setProperty("--c-lg", shown > 60 ? "25" : shown > 30 ? "20" : "15");
+      grid.innerHTML = Array.from({ length: shown }, (_, i) => {
+        const on = i < Math.round((funded / target) * shown);
+        return `<span class="seat ${on ? "on border-gold-metal bg-gradient-to-br from-gold-bright to-gold-antique text-navy-deep" : "border-warm-stone bg-warm-parch text-gold-antique/40"} grid aspect-square place-items-center rounded-lg border"><svg class="w-3/5 h-3/5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg></span>`;
+      }).join("");
+    }
+    renderSeats(0, 30, 0);
+
+    function renderRekening(s) {
+      const ok = s && s.rekening_bank && s.rekening_nomor && s.rekening_atas_nama;
+      if (!ok) return;
+      document.getElementById("rekening-bank").textContent = s.rekening_bank;
+      document.getElementById("rekening-nomor").textContent = s.rekening_nomor;
+      document.getElementById("rekening-an").textContent = s.rekening_atas_nama;
+    }
+    document.getElementById("rekening-copy").addEventListener("click", async () => {
+      const no = document.getElementById("rekening-nomor").textContent;
+      try { await navigator.clipboard.writeText(no); } catch {
+        const ta = document.createElement("textarea"); ta.value = no; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove();
+      }
+      showToast(`Nomor rekening ${no} berhasil disalin.`);
+    });
+
+    function renderProposalLink(url) {
+      const a = document.getElementById("proposal-link");
+      if (typeof url !== "string" || !/^https:\/\//.test(url)) return;
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      a.removeAttribute("aria-disabled");
+      a.className = "inline-flex items-center gap-2.5 rounded-full bg-navy-deep px-6 py-3.5 text-sm font-bold text-gold-bright shadow-lift hover:bg-navy-royal transition-colors";
+      document.getElementById("proposal-link-text").textContent = "Unduh proposal (PDF)";
+    }
+
+    // ---------- Laporan ----------
+    function renderLaporan(rows) {
+      const list = document.getElementById("laporan-list");
+      const empty = document.getElementById("laporan-empty");
+      list.querySelectorAll(".laporan-item").forEach((el) => el.remove());
+      empty.classList.toggle("hidden", rows.length > 0);
+      for (const r of rows) {
+        const card = document.createElement("article");
+        card.className = "laporan-item rounded-3xl border border-warm-stone bg-white p-6 sm:p-8 shadow-soft";
+        const head = document.createElement("div");
+        head.className = "flex flex-wrap items-baseline justify-between gap-2";
+        const h = document.createElement("h3");
+        h.className = "font-serifdisplay text-xl sm:text-2xl font-bold text-navy-deep";
+        h.textContent = r.judul;
+        const p = document.createElement("span");
+        p.className = "font-monoaccent text-xs font-semibold uppercase tracking-wider text-gold-antique";
+        p.textContent = r.periode;
+        head.append(h, p);
+        const body = document.createElement("p");
+        body.className = "mt-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed whitespace-pre-line";
+        body.textContent = r.ringkasan;
+        card.append(head, body);
+        if (r.dana_masuk != null || r.dana_terpakai != null) {
+          const nums = document.createElement("dl");
+          nums.className = "mt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 text-sm";
+          const add = (label, val) => {
+            const d = document.createElement("div");
+            d.className = "rounded-2xl bg-warm-parch px-4 py-3";
+            const dt = document.createElement("dt"); dt.className = "text-xs text-slate-500"; dt.textContent = label;
+            const dd = document.createElement("dd"); dd.className = "font-monoaccent font-bold text-navy-deep tabular-nums"; dd.textContent = fmtRp(val);
+            d.append(dt, dd); nums.append(d);
+          };
+          if (r.dana_masuk != null) add("Dana masuk", r.dana_masuk);
+          if (r.dana_terpakai != null) add("Dana terpakai", r.dana_terpakai);
+          if (r.dana_masuk != null && r.dana_terpakai != null) add("Selisih periode ini", r.dana_masuk - r.dana_terpakai);
+          card.append(nums);
+        }
+        if (typeof r.tautan === "string" && /^https:\/\//.test(r.tautan)) {
+          const a = document.createElement("a");
+          a.href = r.tautan; a.target = "_blank"; a.rel = "noopener";
+          a.className = "mt-4 inline-block text-sm font-bold text-gold-antique underline underline-offset-4";
+          a.textContent = "Lihat laporan lengkap";
+          card.append(a);
+        }
+        list.append(card);
+      }
+    }
+
+    // ---------- Formulir komitmen ----------
+    const form = document.getElementById("komitmen-form");
+    const nominalInput = form.elements.nominal;
+    const presets = document.getElementById("nominal-presets");
+    const presetValues = { bersama: [150000, 250000, 375000, 500000], bebas: [50000, 100000, 250000, 500000, 1000000] };
+    const parseNominal = () => Number(String(nominalInput.value).replace(/\D/g, "")) || 0;
+    function currentSkema() { return form.querySelector('input[name="skema"]:checked').value; }
+    function syncForm(resetNominal) {
+      const skema = currentSkema();
+      const frek = form.elements.frekuensi;
+      const lama = form.elements.lama;
+      const sekaliOpt = frek.querySelector('option[value="sekali"]');
+      sekaliOpt.disabled = skema !== "bebas";
+      if (skema !== "bebas" && frek.value === "sekali") frek.value = "bulanan";
+      const once = frek.value === "sekali";
+      lama.querySelector('option[value="sekali"]').disabled = !once;
+      if (once) { lama.value = "sekali"; lama.disabled = true; }
+      else { lama.disabled = false; if (lama.value === "sekali") lama.value = "12"; }
+      document.getElementById("nominal-label").textContent = once ? "3 • Nominal donasi" : "3 • Nominal per bulan";
+      if (skema === "penuh") {
+        nominalInput.value = fmtNum(SEAT_PRICE);
+        nominalInput.readOnly = true;
+        document.getElementById("nominal-hint").textContent = "Satu santri penuh: Rp750.000 per bulan. Dibayar per semester atau per tahun pun boleh.";
+      } else {
+        nominalInput.readOnly = false;
+        if (resetNominal) nominalInput.value = "";
+        nominalInput.placeholder = skema === "bersama" ? "Misalnya 250.000" : "Berapa pun, minimal 10.000";
+        document.getElementById("nominal-hint").textContent = skema === "bersama"
+          ? "Patungan dengan donatur lain sampai Rp750.000 per bulan untuk satu santri."
+          : "Masuk ke dana bersama untuk semua santri asuh.";
+      }
+      presets.classList.toggle("hidden", skema === "penuh");
+      presets.classList.toggle("flex", skema !== "penuh");
+      if (skema !== "penuh") {
+        const cur = parseNominal();
+        presets.innerHTML = presetValues[skema].map((v) =>
+          `<button type="button" data-nom="${v}" class="nom-btn rounded-xl border px-3 py-2 text-xs font-bold transition-all ${v === cur ? "border-gold-bright bg-gradient-to-r from-gold-metal to-gold-bright text-navy-deep" : "border-white/10 bg-white/5 text-slate-300 hover:border-gold-metal/40"}">${fmtRp(v)}</button>`).join("");
+      }
+    }
+    form.addEventListener("change", (e) => { if (e.target.name === "skema") syncForm(true); else if (e.target.name === "frekuensi") syncForm(false); });
+    presets.addEventListener("click", (e) => { const b = e.target.closest(".nom-btn"); if (b) { nominalInput.value = fmtNum(+b.dataset.nom); syncForm(false); } });
+    nominalInput.addEventListener("input", () => {
+      if (nominalInput.readOnly) return;
+      const n = parseNominal();
+      nominalInput.value = n ? fmtNum(n) : "";
+      syncForm(false);
+    });
+    syncForm(false);
+
+    function waMessage(d) {
+      const skemaLabel = { penuh: "Orang tua asuh penuh", bersama: "Orang tua asuh bersama", bebas: "Donasi bebas" }[d.skema];
+      const frekLabel = { bulanan: "setiap bulan", semester: "per semester", tahunan: "per tahun", sekali: "sekali saja" }[d.frekuensi];
+      const lamaLabel = { sampai_lulus: "sampai santri lulus", sekali: "sekali saja", 6: "6 bulan", 12: "12 bulan", 24: "24 bulan" }[d.lama_komitmen];
+      return `Assalamu'alaikum Pengurus Yayasan Pesantren Peradaban Assalam.\n\nSaya ${d.nama} baru mengisi komitmen Bintang Peradaban:\n• Program: ${skemaLabel}\n• Nominal: ${fmtRp(d.nominal)}${d.frekuensi === "sekali" ? "" : " per bulan"}\n• Cara bayar: ${frekLabel}\n• Lama komitmen: ${lamaLabel}\n\nMohon info langkah berikutnya. Jazakumullahu khairan.`;
+    }
+
+    let submitting = false;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (submitting) return;
+      const err = document.getElementById("komitmen-error");
+      err.textContent = "";
+      if (form.elements.website.value) return;
+      const nama = form.elements.nama.value.trim();
+      const kontak = form.elements.kontak.value.trim();
+      const domisili = form.elements.domisili.value.trim();
+      const catatan = form.elements.catatan.value.trim();
+      const nominal = parseNominal();
+      const skema = currentSkema();
+      const linkRe = /(https?:\/\/|www\.|[<>])/i;
+      if (nama.length < 2) { err.textContent = "Mohon isi nama lengkap Anda."; form.elements.nama.focus(); return; }
+      if (kontak.length < 6) { err.textContent = "Mohon isi nomor WhatsApp atau email agar pengurus bisa menghubungi Anda."; form.elements.kontak.focus(); return; }
+      if ([nama, kontak, domisili, catatan].some((v) => linkRe.test(v))) { err.textContent = "Isian tidak boleh berisi tautan."; return; }
+      if (nominal < 10000 || nominal > 1000000000) { err.textContent = "Nominal antara Rp10.000 dan Rp1.000.000.000."; nominalInput.focus(); return; }
+      if (!supabaseClient) { err.textContent = "Formulir belum tersambung. Silakan sampaikan komitmen lewat WhatsApp pengurus."; return; }
+      const data = {
+        nama, kontak,
+        domisili: domisili || null,
+        skema,
+        nominal,
+        frekuensi: form.elements.frekuensi.value,
+        lama_komitmen: form.elements.lama.value,
+        tampilkan_nama: form.elements.tampilkan_nama.checked,
+        catatan: catatan || null,
+      };
+      submitting = true;
+      const btn = document.getElementById("komitmen-submit");
+      btn.disabled = true; btn.textContent = "Mengirim...";
+      try {
+        const { error } = await supabaseClient.from("bintang_komitmen").insert(data);
+        if (error) throw error;
+        document.getElementById("komitmen-wa").href = `https://wa.me/${WA}?text=${encodeURIComponent(waMessage(data))}`;
+        form.classList.add("hidden");
+        const ok = document.getElementById("komitmen-success");
+        ok.classList.remove("hidden");
+        ok.focus();
+      } catch (error) {
+        const m = String(error?.message || "");
+        if (m.startsWith("Terlalu banyak") || m.startsWith("Formulir komitmen")) err.textContent = m;
+        else if (m.includes("bintang_komitmen_tanpa_tautan")) err.textContent = "Isian tidak boleh berisi tautan.";
+        else err.textContent = "Komitmen belum tersimpan. Silakan coba lagi atau hubungi pengurus via WhatsApp.";
+      } finally {
+        submitting = false;
+        btn.disabled = false; btn.textContent = "Kirim komitmen";
+      }
+    });
+    document.getElementById("komitmen-again").addEventListener("click", () => {
+      form.reset();
+      syncForm(false);
+      document.getElementById("komitmen-success").classList.add("hidden");
+      form.classList.remove("hidden");
+      form.elements.nama.focus();
+    });
+
+    // ---------- Toast ----------
+    function showToast(msg) {
+      const t = document.createElement("div");
+      t.className = "fixed top-20 right-4 left-4 sm:left-auto z-[80] rounded-2xl bg-navy-deep border border-gold-metal/40 text-gold-bright text-sm font-semibold px-5 py-3.5 shadow-deep";
+      t.setAttribute("role", "status");
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => { t.style.transition = "opacity .4s"; t.style.opacity = "0"; setTimeout(() => t.remove(), 400); }, 2600);
+    }
+
+    // ---------- Navigasi ----------
+    const mmBtn = document.getElementById("mobile-menu-btn");
+    const mm = document.getElementById("mobile-menu");
+    function setMenu(open) {
+      mm.classList.toggle("hidden", !open);
+      document.getElementById("ic-open").classList.toggle("hidden", open);
+      document.getElementById("ic-close").classList.toggle("hidden", !open);
+      mmBtn.setAttribute("aria-expanded", String(open));
+    }
+    mmBtn.addEventListener("click", () => setMenu(mm.classList.contains("hidden")));
+    document.querySelectorAll(".mobile-link").forEach((l) => l.addEventListener("click", () => setMenu(false)));
+
+    const navObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        document.querySelectorAll("#desktop-nav .nav-item").forEach((a) => {
+          const on = a.getAttribute("href") === `#${en.target.id}`;
+          a.classList.toggle("bg-gold-metal/20", on);
+          a.classList.toggle("text-gold-bright", on);
+          a.classList.toggle("text-slate-200", !on);
+        });
+      });
+    }, { rootMargin: "-40% 0px -55% 0px" });
+    ["program", "kursi", "seleksi", "pesantren", "laporan"].forEach((id) => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("active"); revealObs.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
+
+    // ---------- Data dari Supabase ----------
+    if (supabaseClient) {
+      supabaseClient.from("bintang_settings")
+        .select("target_kursi, kursi_terdanai, santri_asuh, rekening_bank, rekening_nomor, rekening_atas_nama, proposal_url, updated_at")
+        .eq("id", true).maybeSingle()
+        .then(({ data, error }) => {
+          if (error) throw error;
+          if (!data) return;
+          renderSeats(data.kursi_terdanai, data.target_kursi, data.santri_asuh);
+          renderRekening(data);
+          renderProposalLink(data.proposal_url);
+          if (data.updated_at) {
+            const d = new Date(data.updated_at).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+            document.getElementById("seat-updated").textContent = `Diperbarui pengurus yayasan pada ${d}.`;
+          }
+        })
+        .catch((error) => console.error("Gagal memuat pengaturan Bintang Peradaban:", error));
+
+      supabaseClient.from("bintang_laporan")
+        .select("id, judul, periode, ringkasan, dana_masuk, dana_terpakai, tautan, created_at")
+        .order("created_at", { ascending: false }).order("id", { ascending: false }).limit(24)
+        .then(({ data, error }) => { if (error) throw error; renderLaporan(data || []); })
+        .catch((error) => console.error("Gagal memuat laporan Bintang Peradaban:", error));
+
+      supabaseClient.from("site_content").select("whatsapp_number").eq("id", true).single()
+        .then(({ data, error }) => {
+          if (error) throw error;
+          if (typeof data?.whatsapp_number !== "string" || !/^[0-9]{8,15}$/.test(data.whatsapp_number)) return;
+          WA = data.whatsapp_number;
+          document.querySelectorAll('a[href^="https://wa.me/"]').forEach((link) => {
+            const url = new URL(link.href);
+            url.pathname = `/${WA}`;
+            link.href = url.toString();
+          });
+          const local = WA.startsWith("62") ? `0${WA.slice(2)}` : WA;
+          document.querySelectorAll(".wa-number").forEach((el) => { el.textContent = local.replace(/^(\d{4})(\d{4})(\d+)$/, "$1-$2-$3"); });
+        })
+        .catch((error) => console.error("Gagal memuat nomor WhatsApp:", error));
+    }
+  </script>
+</body>
+</html>
