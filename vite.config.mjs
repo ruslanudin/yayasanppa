@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         main: resolve(process.cwd(), "index.html"),
         admin: resolve(process.cwd(), "admin.html"),
+        bintang: resolve(process.cwd(), "bintang-peradaban/index.html"),
       },
     },
   },
