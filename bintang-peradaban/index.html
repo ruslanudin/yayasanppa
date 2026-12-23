@@ -34,6 +34,8 @@
     .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
     .reveal.active { opacity: 1; transform: translateY(0); }
     @media (prefers-reduced-motion: reduce) { .fade-up, .reveal { opacity: 1; transform: none; animation: none; transition: none; } .gold-sheen { animation: none; } }
+    #seat-grid { grid-template-columns: repeat(var(--c, 10), minmax(0, 1fr)); }
+    @media (min-width: 640px) { #seat-grid { grid-template-columns: repeat(var(--c-lg, 15), minmax(0, 1fr)); } }
     .seat { transition: background-color .6s ease, border-color .6s ease, transform .6s ease; }
     .seat.on { transform: scale(1.04); }
     .choice input:checked + span { border-color: #E2C275; background: rgba(197,160,89,0.15); color: #E2C275; }
@@ -151,7 +153,7 @@
         <div class="mt-6 h-3 w-full rounded-full bg-warm-stone overflow-hidden" role="progressbar" aria-labelledby="seat-funded" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="seat-bar">
           <div id="seat-bar-fill" class="h-full rounded-full bg-gradient-to-r from-gold-antique via-gold-metal to-gold-bright transition-all duration-1000" style="width:0%"></div>
         </div>
-        <div id="seat-grid" class="mt-6 grid grid-cols-10 gap-1.5 sm:gap-2" aria-hidden="true"></div>
+        <div id="seat-grid" class="mt-6 grid gap-1.5 sm:gap-2" aria-hidden="true"></div>
         <div class="mt-6 grid sm:grid-cols-3 gap-3 text-sm">
           <div class="rounded-2xl bg-warm-parch px-4 py-3"><span class="block text-slate-500 text-xs">Kursi masih menunggu orang tua asuh</span><strong id="seat-open" class="font-monoaccent text-lg text-navy-deep tabular-nums">30</strong></div>
           <div class="rounded-2xl bg-warm-parch px-4 py-3"><span class="block text-slate-500 text-xs">Santri asuh yang sudah belajar</span><strong id="seat-students" class="font-monoaccent text-lg text-navy-deep tabular-nums">0</strong></div>
@@ -394,11 +396,11 @@
         <p class="mt-4 text-base sm:text-lg text-slate-300 leading-relaxed">Isi formulir ini. Pengurus akan menghubungi Anda untuk mengonfirmasi komitmen, cara pembayaran dan jadwal laporan.</p>
       </div>
       <div class="mt-10 grid lg:grid-cols-12 gap-6">
-        <div class="reveal lg:col-span-5 space-y-5">
+        <div class="reveal order-2 lg:order-1 lg:col-span-5 space-y-5">
           <div class="rounded-3xl border border-gold-metal/25 bg-gradient-to-br from-navy-royal to-[#0A1128] p-6 sm:p-8">
             <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Cara Berdonasi</p>
             <ol class="mt-4 space-y-4 text-sm leading-relaxed text-slate-200">
-              <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-metal/20 text-gold-bright font-monoaccent text-xs font-bold">1</span><span><strong class="text-warm-white">Isi formulir komitmen</strong> di samping, atau lembar komitmen cetak yang dibawa relawan.</span></li>
+              <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-metal/20 text-gold-bright font-monoaccent text-xs font-bold">1</span><span><strong class="text-warm-white">Isi formulir komitmen</strong> di halaman ini, atau lembar komitmen cetak yang dibawa relawan.</span></li>
               <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-metal/20 text-gold-bright font-monoaccent text-xs font-bold">2</span><span><strong class="text-warm-white">Salurkan donasi</strong> lewat transfer ke rekening resmi di bawah, atau tunai melalui relawan resmi.</span></li>
               <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-metal/20 text-gold-bright font-monoaccent text-xs font-bold">3</span><span><strong class="text-warm-white">Konfirmasi</strong> dengan mengirim bukti transfer ke WhatsApp pengurus.</span></li>
               <li class="flex gap-3"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold-metal/20 text-gold-bright font-monoaccent text-xs font-bold">4</span><span><strong class="text-warm-white">Terima tanda terima dan laporan</strong> dari bendahara sesuai jadwal.</span></li>
@@ -420,7 +422,7 @@
           </div>
         </div>
 
-        <div class="reveal lg:col-span-7">
+        <div class="reveal order-1 lg:order-2 lg:col-span-7">
           <form id="komitmen-form" novalidate class="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8" aria-describedby="komitmen-privasi">
             <p class="font-monoaccent text-[10px] uppercase tracking-[0.25em] text-gold-bright font-bold">Formulir Komitmen Orang Tua Asuh</p>
 
@@ -605,7 +607,8 @@
       document.getElementById("seat-bar-fill").style.width = `${(funded / target) * 100}%`;
       const grid = document.getElementById("seat-grid");
       const shown = Math.min(target, 100);
-      grid.style.gridTemplateColumns = `repeat(${shown > 50 ? 20 : 10}, minmax(0, 1fr))`;
+      grid.style.setProperty("--c", shown > 50 ? "20" : "10");
+      grid.style.setProperty("--c-lg", shown > 60 ? "25" : shown > 30 ? "20" : "15");
       grid.innerHTML = Array.from({ length: shown }, (_, i) => {
         const on = i < Math.round((funded / target) * shown);
         return `<span class="seat ${on ? "on border-gold-metal bg-gradient-to-br from-gold-bright to-gold-antique text-navy-deep" : "border-warm-stone bg-warm-parch text-gold-antique/40"} grid aspect-square place-items-center rounded-lg border"><svg class="w-3/5 h-3/5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6 2 7.1L12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg></span>`;
